@@ -1,0 +1,31 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      # Optional: only set if you ever deploy under a path (not needed for marshmallow.seemyticker.com)
+      # NEXT_PUBLIC_BASE_PATH: /marshmallow
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+    expose:
+      - "3000"
+    ports:
+      - "3000:3000"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on:
+      - app
+    # Cloudflare's dashboard-managed tunnel config commonly uses http://localhost:PORT.
+    # By sharing the app container's network namespace, localhost:3000 inside cloudflared
+    # reaches the Next.js server.
+    network_mode: "service:app"
+    environment:
+      # Set this in a local .env file (NOT committed) or in your host environment.
+      # Example: TUNNEL_TOKEN=...
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    command: tunnel --protocol http2 --edge-ip-version 4 run --token ${TUNNEL_TOKEN}

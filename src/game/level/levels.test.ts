@@ -17,13 +17,16 @@ describe("levels", () => {
 
   it("derives required count", () => {
     expect(getRequiredCount(getLevelById("l1"))).toBe(3);
-    expect(getRequiredCount(getLevelById("l2"))).toBe(2);
+    expect(getRequiredCount(getLevelById("l2"))).toBe(3);
   });
 
   it("collect goals match collectibles", () => {
     for (const lvl of LEVELS) {
       if (lvl.goal.type !== "collect") continue;
-      expect(lvl.goal.count).toBe(lvl.collectibles.length);
+      const requiredStars = lvl.collectibles.filter(
+        (c) => (c.kind ?? "star") === "star" && (c.countsTowardGoal ?? true) === true
+      ).length;
+      expect(lvl.goal.count).toBe(requiredStars);
     }
   });
 });

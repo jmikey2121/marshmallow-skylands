@@ -2,7 +2,225 @@ import type { LevelDef } from "@/game/state/types";
 
 const v = (n: number) => n;
 
-export const LEVELS: LevelDef[] = [
+function computeSegmentDx(level: LevelDef) {
+  const xs: number[] = [];
+  for (const i of level.islands) xs.push(i.position[0]);
+  xs.push(level.portal.position[0]);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  // Add a small buffer so segment joins don't overlap.
+  return (maxX - minX) + 10;
+}
+
+function shiftVec3(p: [number, number, number], dx: number): [number, number, number] {
+  return [p[0] + dx, p[1], p[2]];
+}
+
+function makeId(id: string, suffix: string) {
+  return `${id}${suffix}`;
+}
+
+function expandLevel3x(base: LevelDef): LevelDef {
+  const dx = computeSegmentDx(base);
+
+  const cloneIsland = (island: LevelDef["islands"][number], suffix: string, offsetX: number) => ({
+    ...island,
+    id: makeId(island.id, suffix),
+    position: shiftVec3(island.position, offsetX),
+  });
+
+  const cloneHazard = (h: LevelDef["hazards"][number], suffix: string, offsetX: number) => ({
+    ...h,
+    id: makeId(h.id, suffix),
+    position: shiftVec3(h.position, offsetX),
+  });
+
+  const isRouteIsland = (i: LevelDef["islands"][number]) =>
+    !i.id.startsWith("recover") && !i.id.startsWith("goal");
+
+  const easeIsland = (island: LevelDef["islands"][number]): LevelDef["islands"][number] => {
+    if (!isRouteIsland(island)) return island;
+    if (island.id === "start") return island;
+
+    // More forgiving landings for the jump-only movement: widen platforms a bit.
+    const [sx, sy, sz] = island.scale;
+    const widenFactor = 1.18;
+    const maxXZ = 3.4;
+    return {
+      ...island,
+      scale: [Math.min(sx * widenFactor, maxXZ), sy, Math.min(sz * widenFactor, maxXZ)],
+    };
+  };
+
+  const makeBridgeIslands = (
+    segmentIslands: LevelDef["islands"],
+    suffix: "" | "_2" | "_3",
+    offsetX: number
+  ): LevelDef["islands"] => {
+    const route = segmentIslands.filter(isRouteIsland);
+    const bridges: LevelDef["islands"] = [];
+
+    let bridgeIdx = 0;
+    for (let i = 0; i < route.length - 1; i++) {
+      const a = route[i]!;
+      const b = route[i + 1]!;
+      const dx = b.position[0] - a.position[0];
+      const dz = b.position[2] - a.position[2];
+      const distXZ = Math.hypot(dx, dz);
+      if (distXZ < 5.0) continue;
+
+      bridgeIdx++;
+      bridges.push({
+        id: makeId(`bridge${bridgeIdx}`, suffix),
+        position: shiftVec3(
+          [
+            (a.position[0] + b.position[0]) * 0.5,
+            Math.min(a.position[1], b.position[1]) + 0.25,
+            (a.position[2] + b.position[2]) * 0.5,
+          ],
+          offsetX
+        ),
+        scale: [2.4, 0.95, 2.4],
+        kind: "marshmallow",
+      });
+    }
+    return bridges;
+  };
+
+  // Islands / hazards: repeat the whole route 3 times (skip duplicate "start" pads).
+  // Make things easier and more fun by:
+  // - widening most route platforms a bit (more forgiving landings)
+  // - adding extra "bridge" platforms where gaps are larger
+  // - reducing hazard repetition (no hazards in the 3rd segment)
+  const seg1 = base.islands.map(easeIsland);
+  const seg2 = base.islands
+    .filter((i) => i.id !== "start")
+    .map((i) => easeIsland(cloneIsland(i, "_2", dx)));
+  const seg3 = base.islands
+    .filter((i) => i.id !== "start")
+    .map((i) => easeIsland(cloneIsland(i, "_3", dx * 2)));
+
+  const islands: LevelDef["islands"] = [
+    ...seg1,
+    ...makeBridgeIslands(base.islands, "", 0),
+    ...seg2,
+    ...makeBridgeIslands(base.islands.filter((i) => i.id !== "start"), "_2", dx),
+    ...seg3,
+    ...makeBridgeIslands(base.islands.filter((i) => i.id !== "start"), "_3", dx * 2),
+  ];
+
+  const hazards: LevelDef["hazards"] = [
+    ...base.hazards,
+    ...base.hazards.map((h) => cloneHazard(h, "_2", dx)),
+  ];
+
+  // Add a few special effect platforms by tagging *existing* islands (safer than adding new ones).
+  // Pick stable-ish candidates by index within each segment.
+  const withEffects = islands.map((i) => ({ ...i }));
+  const applyEffect = (
+    suffix: "" | "_2" | "_3",
+    pick: "early" | "mid",
+    effect: NonNullable<LevelDef["islands"][number]["effect"]>
+  ) => {
+    const candidates = withEffects
+      .filter((i) => (suffix ? i.id.endsWith(suffix) : !i.id.endsWith("_2") && !i.id.endsWith("_3")))
+      .filter((i) => !i.id.startsWith("recover") && !i.id.startsWith("goal"));
+
+    const marshy = candidates.filter((i) => i.kind === "marshmallow");
+    const pool = marshy.length > 0 ? marshy : candidates;
+    if (pool.length === 0) return;
+
+    const idx =
+      pick === "early"
+        ? Math.min(2, pool.length - 1)
+        : Math.min(Math.floor(pool.length * 0.55), pool.length - 1);
+    const targetId = pool[idx]!.id;
+    const target = withEffects.find((x) => x.id === targetId);
+    if (target) target.effect = effect;
+  };
+
+  applyEffect("", "early", { kind: "highJump", launchY: 16.5 });
+  applyEffect("_2", "early", { kind: "highJump", launchY: 16.5 });
+  applyEffect("_3", "early", { kind: "highJump", launchY: 16.5 });
+  applyEffect("_2", "mid", { kind: "wings", durationSec: 5 });
+
+  // Collectibles: normalize to 4 stars total (3 required + 1 bonus), spread across segments.
+  const starCollectibles = base.collectibles.filter((c) => (c.kind ?? "star") === "star");
+  const goalStars = starCollectibles.filter((c) => (c.countsTowardGoal ?? true) === true);
+  const bonusStar = starCollectibles.find((c) => (c.countsTowardGoal ?? true) === false);
+  const sprinkle = base.collectibles.find((c) => (c.kind ?? "star") === "sprinkle");
+
+  // Ensure we always have 3 goal stars (level 2 originally had 2).
+  const ensuredGoalStars = [...goalStars];
+  while (ensuredGoalStars.length < 3) {
+    const last = ensuredGoalStars[ensuredGoalStars.length - 1] ?? {
+      id: `c${ensuredGoalStars.length + 1}`,
+      position: base.spawn,
+    };
+    ensuredGoalStars.push({
+      id: `c${ensuredGoalStars.length + 1}`,
+      position: [base.portal.position[0] - 8, base.portal.position[1] - 1.8, last.position[2]] as any,
+      kind: "star",
+      countsTowardGoal: true,
+    });
+  }
+
+  const c1 = ensuredGoalStars[0]!;
+  const c2 = ensuredGoalStars[1]!;
+  const c3 = ensuredGoalStars[2]!;
+
+  const collectibles: LevelDef["collectibles"] = [
+    { ...c1, id: "c1", kind: "star", countsTowardGoal: true, position: shiftVec3(c1.position, 0) },
+    { ...c2, id: "c2", kind: "star", countsTowardGoal: true, position: shiftVec3(c2.position, dx) },
+    { ...c3, id: "c3", kind: "star", countsTowardGoal: true, position: shiftVec3(c3.position, dx * 2) },
+    {
+      ...(bonusStar ?? { id: "b1", position: [base.portal.position[0] - 3, base.portal.position[1] - 1.4, 2.2] as any }),
+      id: "b1",
+      kind: "star",
+      countsTowardGoal: false,
+      position: shiftVec3((bonusStar?.position ?? ([base.portal.position[0] - 3, base.portal.position[1] - 1.4, 2.2] as any)) as any, dx * 2),
+    },
+  ];
+
+  if (sprinkle) {
+    collectibles.push({
+      ...sprinkle,
+      id: "sp1",
+      kind: "sprinkle",
+      position: shiftVec3(sprinkle.position, dx),
+    });
+  }
+
+  const checkpoint = base.checkpoint
+    ? { position: shiftVec3(base.checkpoint.position, dx) }
+    : undefined;
+
+  const portal = { position: shiftVec3(base.portal.position, dx * 2) };
+
+  const goal =
+    base.goal.type === "collect"
+      ? {
+          ...base.goal,
+          count: 3,
+          timeParSec: base.goal.timeParSec ? base.goal.timeParSec * 3 : undefined,
+        }
+      : {
+          ...base.goal,
+          timeParSec: base.goal.timeParSec ? base.goal.timeParSec * 3 : undefined,
+        };
+
+  return {
+    ...base,
+    islands: withEffects,
+    hazards,
+    collectibles,
+    checkpoint,
+    portal,
+    goal,
+  };
+}
+
+const BASE_LEVELS: LevelDef[] = [
   {
     id: "l1",
     name: "Sugar Steps",
@@ -81,6 +299,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c1", position: [6, 5.3, -2] },
       { id: "c2", position: [12, 6.4, 1] },
       { id: "c3", position: [18, 7.3, -2] },
+      { id: "sp1", position: [14, -0.6, 3.2], kind: "sprinkle" },
+      { id: "b1", position: [24.4, 7.6, 2.2], countsTowardGoal: false },
     ],
     hazards: [
       {
@@ -161,6 +381,8 @@ export const LEVELS: LevelDef[] = [
     collectibles: [
       { id: "c1", position: [8, 5.2, 0] },
       { id: "c2", position: [16, 6.5, 2] },
+      { id: "sp1", position: [4.0, 3.7, -4.2], kind: "sprinkle" },
+      { id: "b1", position: [24.6, 7.2, -2.6], countsTowardGoal: false },
     ],
     hazards: [
       {
@@ -192,6 +414,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c1", position: [4.2, 5.1, -1.5] },
       { id: "c2", position: [12.6, 6.9, -1.8] },
       { id: "c3", position: [21.2, 8.3, -0.2] },
+      { id: "sp1", position: [14.0, -0.6, -3.4], kind: "sprinkle" },
+      { id: "b1", position: [21.9, 8.9, 2.7], countsTowardGoal: false },
     ],
     hazards: [
       { id: "h1", kind: "sprinkles", position: [10.5, 2.5, 4], size: [7, 2, 7] },
@@ -218,6 +442,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c1", position: [8.5, 5.4, 0.4] },
       { id: "c2", position: [17.0, 7.2, 1.6] },
       { id: "c3", position: [22.0, 8.2, -0.6] },
+      { id: "sp1", position: [12.6, 5.6, -3.6], kind: "sprinkle" },
+      { id: "b1", position: [22.8, 8.9, 2.8], countsTowardGoal: false },
     ],
     hazards: [
       { id: "h1", kind: "sprinkles", position: [10.5, 2.3, 3.8], size: [9, 2, 9] },
@@ -246,6 +472,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c2", position: [15.6, 7.0, -2.0] },
       { id: "c3", position: [26.2, 8.8, -0.4] },
       { id: "c4", position: [34.0, 10.1, 0] },
+      { id: "sp1", position: [10.2, 5.2, 2.4], kind: "sprinkle" },
+      { id: "b1", position: [21.8, 7.8, 3.2], countsTowardGoal: false },
     ],
     hazards: [
       { id: "h1", kind: "hotCocoa", position: [12.0, 2.3, 0.0], size: [10, 2, 10] },
@@ -274,6 +502,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c2", position: [16.2, 7.1, -1.6] },
       { id: "c3", position: [22.0, 8.2, 1.6] },
       { id: "c4", position: [36.0, 10.4, 0] },
+      { id: "sp1", position: [12.0, 4.4, 4.2], kind: "sprinkle" },
+      { id: "b1", position: [22.8, 8.8, -2.9], countsTowardGoal: false },
     ],
     hazards: [
       { id: "h1", kind: "sprinkles", position: [18.0, 3.0, 4.5], size: [7, 2, 7] },
@@ -302,6 +532,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c3", position: [22.4, 9.0, 1.4] },
       { id: "c4", position: [28.4, 9.6, -0.2] },
       { id: "c5", position: [38.0, 10.8, 0] },
+      { id: "sp1", position: [16.8, 4.8, -4.1], kind: "sprinkle" },
+      { id: "b1", position: [28.9, 10.2, 2.6], countsTowardGoal: false },
     ],
     hazards: [
       { id: "h1", kind: "hotCocoa", position: [14.0, 2.3, 0.0], size: [10, 2, 10] },
@@ -331,6 +563,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c3", position: [19.8, 8.2, -2.0] },
       { id: "c4", position: [34.0, 10.0, -0.6] },
       { id: "c5", position: [44.0, 11.3, 0] },
+      { id: "sp1", position: [12.8, 5.2, -3.8], kind: "sprinkle" },
+      { id: "b1", position: [26.8, 8.0, 3.2], countsTowardGoal: false },
     ],
     hazards: [
       { id: "h1", kind: "hotCocoa", position: [16.0, 2.3, 0.0], size: [12, 2, 12] },
@@ -362,6 +596,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c4", position: [39.6, 10.9, 1.8] },
       { id: "c5", position: [50.0, 12.4, 0] },
       { id: "c6", position: [32.6, 10.0, -2.6] },
+      { id: "sp1", position: [12.2, 4.2, -4.2], kind: "sprinkle" },
+      { id: "b1", position: [39.9, 11.5, -1.2], countsTowardGoal: false },
     ],
     hazards: [
       { id: "h1", kind: "sprinkles", position: [14.0, 2.3, 4.0], size: [8, 2, 8] },
@@ -395,6 +631,8 @@ export const LEVELS: LevelDef[] = [
       { id: "c5", position: [37.6, 10.9, -2.0] },
       { id: "c6", position: [54.0, 12.6, -0.8] },
       { id: "c7", position: [66.0, 13.9, 0] },
+      { id: "sp1", position: [46.0, 10.5, 3.2], kind: "sprinkle" },
+      { id: "b1", position: [54.6, 13.4, 2.6], countsTowardGoal: false },
     ],
     hazards: [
       { id: "h1", kind: "hotCocoa", position: [16.0, 2.3, 0.0], size: [14, 2, 14] },
@@ -406,6 +644,8 @@ export const LEVELS: LevelDef[] = [
     goal: { type: "collect", count: 7, timeParSec: 95 },
   },
 ];
+
+export const LEVELS: LevelDef[] = BASE_LEVELS.map(expandLevel3x);
 
 export function getLevelById(levelId: string): LevelDef {
   const level = LEVELS.find((l) => l.id === levelId);

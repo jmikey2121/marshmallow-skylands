@@ -23,7 +23,12 @@ export type GameState = {
   timerSec: number;
   deaths: number;
   collected: number;
+  bonusCollected: number;
+  bonusTotal: number;
+  sprinkles: number;
+  sprinklesTotal: number;
   required: number;
+  timeParSec: number | null;
   collectedIds: Record<string, true>;
 
   selectedCharacter: CharacterId;
@@ -37,6 +42,11 @@ export type GameState = {
   checkpointPos: Vec3 | null;
   invulnerableUntilMs: number;
 
+  wingsUntilMs: number;
+
+  padToken: number;
+  pendingLaunchY: number | null;
+
   showFps: boolean;
   lastLevelCompleteAtMs: number | null;
   lastRespawnAtMs: number | null;
@@ -46,7 +56,7 @@ export type GameState = {
   lastFx:
     | null
     | {
-        kind: "jump" | "land" | "collect";
+        kind: "jump" | "land" | "collect" | "sprinkle";
         position: Vec3;
         strength?: number;
       };
@@ -69,10 +79,19 @@ export type GameState = {
   restartLevel: () => void;
 
   setCheckpoint: (pos: Vec3) => void;
+  grantWings: (durationMs?: number) => void;
+  triggerLaunch: (launchY?: number) => void;
   notifyRespawn: () => void;
   queueRespawn: () => void;
-  emitFx: (kind: "jump" | "land" | "collect", position: Vec3, strength?: number) => void;
-  collect: (collectibleKey: string) => void;
+  emitFx: (
+    kind: "jump" | "land" | "collect" | "sprinkle",
+    position: Vec3,
+    strength?: number
+  ) => void;
+  collect: (
+    collectibleKey: string,
+    opts?: { kind?: "star" | "sprinkle"; countsTowardGoal?: boolean }
+  ) => void;
 
   onHazard: () => void;
   markRespawned: () => void;
@@ -100,7 +119,12 @@ export const useGameStore = create<GameState>()(
       timerSec: 0,
       deaths: 0,
       collected: 0,
+      bonusCollected: 0,
+      bonusTotal: 0,
+      sprinkles: 0,
+      sprinklesTotal: 0,
       required: 0,
+      timeParSec: null,
       collectedIds: {},
 
       selectedCharacter: "unicorn",
@@ -113,6 +137,11 @@ export const useGameStore = create<GameState>()(
 
       checkpointPos: null,
       invulnerableUntilMs: 0,
+
+      wingsUntilMs: 0,
+
+      padToken: 0,
+      pendingLaunchY: null,
 
       showFps: false,
       lastLevelCompleteAtMs: null,
@@ -143,17 +172,27 @@ export const useGameStore = create<GameState>()(
       startLevel: (levelId) => {
         const level = getLevelById(levelId);
         const required = getRequiredCount(level);
+        const timeParSec = level.goal.timeParSec ?? null;
+        const bonusTotal = level.collectibles.filter(
+          (c) => (c.kind ?? "star") === "star" && (c.countsTowardGoal ?? true) === false
+        ).length;
+        const sprinklesTotal = level.collectibles.filter((c) => (c.kind ?? "star") === "sprinkle").length;
         const nextStatus = get().status === "start" ? "start" : "playing";
         set({
           status: nextStatus,
           currentLevelId: level.id,
           levelName: level.name,
           spawn: level.spawn,
-          checkpointPos: level.checkpoint ? level.checkpoint.position : null,
+          checkpointPos: null,
           timerSec: 0,
           deaths: 0,
           collected: 0,
+          bonusCollected: 0,
+          bonusTotal,
+          sprinkles: 0,
+          sprinklesTotal,
           required,
+          timeParSec,
           collectedIds: {},
           invulnerableUntilMs: 0,
           lastLevelCompleteAtMs: null,
@@ -176,6 +215,17 @@ export const useGameStore = create<GameState>()(
 
       setCheckpoint: (pos) => set({ checkpointPos: pos }),
 
+      grantWings: (durationMs = 5000) => {
+        const now = nowMs();
+        set((s) => ({ wingsUntilMs: Math.max(s.wingsUntilMs, now + durationMs) }));
+      },
+
+      triggerLaunch: (launchY = 14.5) =>
+        set((s) => ({
+          padToken: s.padToken + 1,
+          pendingLaunchY: launchY,
+        })),
+
       notifyRespawn: () => set({ lastRespawnAtMs: nowMs() }),
 
       queueRespawn: () => set((s) => ({ respawnToken: s.respawnToken + 1 })),
@@ -186,11 +236,17 @@ export const useGameStore = create<GameState>()(
           lastFx: { kind, position, strength },
         })),
 
-      collect: (collectibleKey) => {
+      collect: (collectibleKey, opts) => {
         const { collectedIds } = get();
         if (collectedIds[collectibleKey]) return;
+        const kind = opts?.kind ?? "star";
+        const countsTowardGoal = opts?.countsTowardGoal ?? true;
         set((s) => ({
-          collected: s.collected + 1,
+          collected:
+            kind === "star" && countsTowardGoal ? s.collected + 1 : s.collected,
+          bonusCollected:
+            kind === "star" && !countsTowardGoal ? s.bonusCollected + 1 : s.bonusCollected,
+          sprinkles: kind === "sprinkle" ? s.sprinkles + 1 : s.sprinkles,
           collectedIds: { ...s.collectedIds, [collectibleKey]: true },
         }));
       },

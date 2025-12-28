@@ -18,6 +18,16 @@ const justPressed = new Set<string>();
 const justReleased = new Set<string>();
 let listenersInstalled = false;
 
+let touchDown = false;
+let touchJustPressed = false;
+let touchJustReleased = false;
+let touchPointerId: number | null = null;
+
+function isInteractiveTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return !!target.closest("button,a,input,select,textarea,label");
+}
+
 function onKeyDown(e: KeyboardEvent) {
   const code = e.code;
   if (!keysDown.has(code)) justPressed.add(code);
@@ -37,6 +47,45 @@ export function ensureKeyboardListeners() {
   listenersInstalled = true;
   window.addEventListener("keydown", onKeyDown, { passive: false });
   window.addEventListener("keyup", onKeyUp);
+
+  const onPointerDown = (e: PointerEvent) => {
+    if (e.pointerType !== "touch") return;
+    if (isInteractiveTarget(e.target)) return;
+    // Treat any touch as a jump tap.
+    if (!touchDown) touchJustPressed = true;
+    touchDown = true;
+    touchPointerId = e.pointerId;
+  };
+
+  const onPointerUp = (e: PointerEvent) => {
+    if (e.pointerType !== "touch") return;
+    if (touchPointerId !== null && e.pointerId !== touchPointerId) return;
+    if (touchDown) touchJustReleased = true;
+    touchDown = false;
+    touchPointerId = null;
+  };
+
+  window.addEventListener("pointerdown", onPointerDown, { passive: true });
+  window.addEventListener("pointerup", onPointerUp, { passive: true });
+  window.addEventListener("pointercancel", onPointerUp, { passive: true });
+
+  // Fallback for browsers that don't reliably emit PointerEvents for touch.
+  const onTouchStart = (e: TouchEvent) => {
+    if (isInteractiveTarget(e.target)) return;
+    if (!touchDown) touchJustPressed = true;
+    touchDown = true;
+  };
+
+  const onTouchEnd = (e: TouchEvent) => {
+    if (isInteractiveTarget(e.target)) return;
+    if (touchDown) touchJustReleased = true;
+    touchDown = false;
+    touchPointerId = null;
+  };
+
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
 }
 
 export function pollKeyboard(): KeyboardFrameInput {
@@ -48,8 +97,8 @@ export function pollKeyboard(): KeyboardFrameInput {
   const moveX = (right ? 1 : 0) + (left ? -1 : 0);
   const moveZ = (back ? 1 : 0) + (forward ? -1 : 0);
 
-  const jumpPressed = justPressed.has("Space");
-  const jumpReleased = justReleased.has("Space");
+  const jumpPressed = justPressed.has("Space") || touchJustPressed;
+  const jumpReleased = justReleased.has("Space") || touchJustReleased;
   const resetPressed = justPressed.has("KeyR");
   const resetReleased = justReleased.has("KeyR");
   const pausePressed = justPressed.has("Escape");
@@ -61,12 +110,15 @@ export function pollKeyboard(): KeyboardFrameInput {
   justReleased.delete("Space");
   justReleased.delete("KeyR");
 
+  touchJustPressed = false;
+  touchJustReleased = false;
+
   return {
     moveX,
     moveZ,
     runHeld: keysDown.has("ShiftLeft") || keysDown.has("ShiftRight"),
     jumpPressed,
-    jumpHeld: keysDown.has("Space"),
+    jumpHeld: keysDown.has("Space") || touchDown,
     jumpReleased,
     resetPressed,
     resetHeld: keysDown.has("KeyR"),

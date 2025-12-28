@@ -19,3 +19,6 @@ build/
 
 # test
 coverage/
+
+# TypeScript incremental build info
+tsconfig.tsbuildinfo

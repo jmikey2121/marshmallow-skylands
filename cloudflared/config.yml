@@ -1,0 +1,7 @@
+# Cloudflare Tunnel config for Docker Compose.
+# Note: we authenticate via TUNNEL_TOKEN (provided via environment).
+
+ingress:
+  - hostname: marshmallow.seemyticker.com
+    service: http://app:3000
+  - service: http_status:404

@@ -15,6 +15,7 @@ export function Hazard({
   kind: "sprinkles" | "hotCocoa";
 }) {
   const onHazard = useGameStore((s) => s.onHazard);
+  const queueRespawn = useGameStore((s) => s.queueRespawn);
 
   const half: [number, number, number] = [size[0] / 2, size[1] / 2, size[2] / 2];
 
@@ -28,6 +29,7 @@ export function Hazard({
           if (otherName !== "player") return;
           onHazard();
           audio.hazard();
+          queueRespawn();
         }}
       />
       {/* Visible hint */}

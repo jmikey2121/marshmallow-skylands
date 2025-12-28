@@ -26,8 +26,20 @@ export type LevelDef = {
     bounce?: number;
     moving?: { axis: "x" | "y" | "z"; amplitude: number; speed: number };
     rotating?: { axis: "x" | "y" | "z"; speed: number };
+    effect?:
+      | { kind: "highJump"; launchY?: number }
+      | { kind: "wings"; durationSec?: number };
   }>;
-  collectibles: Array<{ id: string; position: Vec3 }>;
+  collectibles: Array<{
+    id: string;
+    position: Vec3;
+    kind?: "star" | "sprinkle";
+    /**
+     * For stars, controls whether it contributes to the level goal count.
+     * Defaults to true.
+     */
+    countsTowardGoal?: boolean;
+  }>;
   hazards: Array<{
     id: string;
     position: Vec3;

@@ -24,3 +24,102 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Retro helpers (no hard-coded colors/fonts). */
+.retro-crt {
+  position: relative;
+}
+
+.retro-crt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      currentColor 0px,
+      currentColor 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.05;
+}
+
+.retro-crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 10%, transparent 0%, transparent 55%, currentColor 100%);
+  opacity: 0.035;
+}
+
+@keyframes retro-flicker {
+  0% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 0.98;
+  }
+  8% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.99;
+  }
+  56% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.retro-flicker {
+  animation: retro-flicker 4.5s infinite;
+}
+
+.retro-cursive {
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+@keyframes retro-press {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.retro-press:active {
+  animation: retro-press 120ms linear;
+}
+
+@keyframes retro-bang {
+  0% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  15% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.02);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+}
+
+.retro-bang {
+  animation: retro-bang 650ms ease-out;
+}

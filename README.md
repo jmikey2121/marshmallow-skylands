@@ -106,6 +106,105 @@ npm run start      # run production server
 npm run lint       # eslint
 npm test           # vitest (single run)
 npm run test:watch # vitest in watch mode
+npm run gen:sky     # generate AI sky art (l1-l10)
+```
+
+## Optional: AI Sky Art (l1–l10)
+
+The game ships with built-in SVG sky backgrounds per level (l1–l10). You can optionally generate higher-fidelity PNG skies locally using the OpenAI image model.
+
+1) Put your key in `.env` (do NOT commit it):
+
+```bash
+OPENAI_API_KEY=...
+```
+
+2) Generate images (writes to `public/generated/sky/sky_l1.png` … `sky_l10.png`):
+
+```bash
+npm run gen:sky
+```
+
+3) Enable the PNG skies:
+
+```bash
+NEXT_PUBLIC_SKY_ART=ai npm run dev
+```
+
+## Deploy (Cloudflare Tunnel)
+
+If you want the game at `https://marshmallow.seemyticker.com`, you do **not** need a Next.js `basePath`.
+
+1) Build + run the app locally in production mode:
+
+```bash
+npm run build
+npm run start -- -p 3000
+```
+
+2) In Cloudflare Zero Trust → **Tunnels** → your tunnel → **Public Hostnames**:
+
+- Hostname: `marshmallow.seemyticker.com`
+- Service: `http://localhost:3000`
+
+3) Verify:
+
+- `https://marshmallow.seemyticker.com/`
+- `https://marshmallow.seemyticker.com/play`
+
+### Optional: Deploy under a path
+
+If you ever decide to serve the app under a path like `/marshmallow` (instead of a subdomain), set:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/marshmallow npm run build
+NEXT_PUBLIC_BASE_PATH=/marshmallow npm run start
+```
+
+## Deploy (Docker + Cloudflare Tunnel)
+
+This repo includes a production Docker image and a `docker-compose.yml` that runs:
+
+- `app`: Next.js production server
+- `cloudflared`: Cloudflare Tunnel sidecar
+
+### Prereqs
+
+- A Cloudflare Tunnel already created in Zero Trust
+- A Public Hostname mapping set in Cloudflare:
+	- Hostname: `marshmallow.seemyticker.com`
+	- Service: `http://localhost:3000` (cloudflared shares the app container network namespace)
+
+### Run
+
+1) Create a local `.env` (don’t commit it):
+
+```bash
+cp .env.example .env
+```
+
+2) Put your tunnel token in `.env`:
+
+```bash
+TUNNEL_TOKEN=PASTE_YOUR_TOKEN_HERE
+```
+
+3) Build + start:
+
+```bash
+docker compose up --build -d
+```
+
+If you rebuild/recreate the `app` container (changing its network namespace), recreate `cloudflared` as well:
+
+```bash
+docker compose up -d --force-recreate cloudflared
+```
+
+4) Check logs if needed:
+
+```bash
+docker compose logs -f --tail=200
 ```
 
 ## Notes

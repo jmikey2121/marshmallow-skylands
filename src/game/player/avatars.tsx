@@ -6,6 +6,7 @@ import { useRef } from "react";
 
 type AvatarProps = {
   velRef: React.MutableRefObject<THREE.Vector3>;
+  children?: React.ReactNode;
 };
 
 function useIdleAndLean(g: React.RefObject<THREE.Group | null>, velRef: AvatarProps["velRef"]) {
@@ -41,7 +42,7 @@ function useIdleAndLean(g: React.RefObject<THREE.Group | null>, velRef: AvatarPr
   });
 }
 
-export function UnicornAvatar({ velRef }: AvatarProps) {
+export function UnicornAvatar({ velRef, children }: AvatarProps) {
   const g = useRef<THREE.Group>(null);
   useIdleAndLean(g, velRef);
 
@@ -74,11 +75,13 @@ export function UnicornAvatar({ velRef }: AvatarProps) {
         <coneGeometry args={[0.03, 0.12, 10]} />
         <meshStandardMaterial color="#fff6fb" roughness={0.85} />
       </mesh>
+
+      {children}
     </group>
   );
 }
 
-export function ReindeerAvatar({ velRef }: AvatarProps) {
+export function ReindeerAvatar({ velRef, children }: AvatarProps) {
   const g = useRef<THREE.Group>(null);
   useIdleAndLean(g, velRef);
 
@@ -107,11 +110,13 @@ export function ReindeerAvatar({ velRef }: AvatarProps) {
         <cylinderGeometry args={[0.02, 0.02, 0.25, 10]} />
         <meshStandardMaterial color="#8b5a2b" roughness={0.9} />
       </mesh>
+
+      {children}
     </group>
   );
 }
 
-export function GoldenAvatar({ velRef }: AvatarProps) {
+export function GoldenAvatar({ velRef, children }: AvatarProps) {
   const g = useRef<THREE.Group>(null);
   useIdleAndLean(g, velRef);
 
@@ -144,6 +149,8 @@ export function GoldenAvatar({ velRef }: AvatarProps) {
         <coneGeometry args={[0.03, 0.12, 10]} />
         <meshStandardMaterial color="#fff7d6" roughness={0.65} metalness={0.25} />
       </mesh>
+
+      {children}
     </group>
   );
 }

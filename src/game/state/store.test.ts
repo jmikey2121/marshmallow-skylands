@@ -35,11 +35,13 @@ describe("game store", () => {
   it("requires stars before portal (level 2)", () => {
     useGameStore.getState().startLevel("l2");
     const store = useGameStore.getState();
-    expect(store.required).toBe(2);
+    expect(store.required).toBe(3);
     expect(store.isGoalMet()).toBe(false);
     store.collect("l2:c1");
     expect(useGameStore.getState().isGoalMet()).toBe(false);
     store.collect("l2:c2");
+    expect(useGameStore.getState().isGoalMet()).toBe(false);
+    store.collect("l2:c3");
     expect(useGameStore.getState().isGoalMet()).toBe(true);
   });
 

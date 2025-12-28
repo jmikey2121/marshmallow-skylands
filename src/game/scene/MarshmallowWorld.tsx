@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { RigidBody, type RapierRigidBody } from "@react-three/rapier";
+import { CuboidCollider, RigidBody, type RapierRigidBody } from "@react-three/rapier";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { Quaternion, Vector3 } from "three";
 import { TextureLoader } from "three";
@@ -12,6 +12,8 @@ import { Collectible } from "@/game/entities/Collectible";
 import { Portal } from "@/game/entities/Portal";
 import { Checkpoint } from "@/game/entities/Checkpoint";
 import { Hazard } from "@/game/entities/Hazard";
+import { useGameStore } from "@/game/state/store";
+import { audio } from "@/game/audio/audio";
 
 function materialFor(kind: "marshmallow" | "gelatin" | "candy") {
   if (kind === "gelatin") {
@@ -47,6 +49,12 @@ function Island({ island }: { island: LevelDef["islands"][number] }) {
 
   const api = useRef<RapierRigidBody | null>(null);
 
+  const triggerLaunch = useGameStore((s) => s.triggerLaunch);
+  const grantWings = useGameStore((s) => s.grantWings);
+  const emitFx = useGameStore((s) => s.emitFx);
+
+  const lastPadTriggerAt = useRef(0);
+
   useFrame(() => {
     const self = api.current;
     if (!self) return;
@@ -81,6 +89,34 @@ function Island({ island }: { island: LevelDef["islands"][number] }) {
       restitution={bounce > 0 ? 0.2 : 0}
       friction={0.9}
     >
+      {island.effect ? (
+        <CuboidCollider
+          args={[Math.max(0.6, island.scale[0] * 0.35), 0.28, Math.max(0.6, island.scale[2] * 0.35)]}
+          position={[0, island.scale[1] * 0.5 + 0.35, 0]}
+          sensor
+          onIntersectionEnter={(e) => {
+            const otherName = e.other.rigidBodyObject?.name;
+            if (otherName !== "player") return;
+
+            const now = performance.now();
+            if (now - lastPadTriggerAt.current < 350) return;
+            lastPadTriggerAt.current = now;
+
+            if (island.effect?.kind === "highJump") {
+              triggerLaunch(island.effect.launchY ?? 15.5);
+              emitFx("jump", [island.position[0], island.position[1] + island.scale[1] * 0.55, island.position[2]], 1);
+              audio.jump(3);
+            }
+
+            if (island.effect?.kind === "wings") {
+              grantWings((island.effect.durationSec ?? 5) * 1000);
+              emitFx("collect", [island.position[0], island.position[1] + island.scale[1] * 0.55, island.position[2]], 0.95);
+              audio.pickupStar();
+            }
+          }}
+        />
+      ) : null}
+
       <mesh receiveShadow castShadow scale={island.scale}>
         <sphereGeometry args={[0.5, 22, 22]} />
         {island.kind === "marshmallow" ? (
@@ -89,6 +125,20 @@ function Island({ island }: { island: LevelDef["islands"][number] }) {
           materialFor(island.kind)
         )}
       </mesh>
+
+      {island.effect?.kind === "highJump" ? (
+        <mesh position={[0, island.scale[1] * 0.55 + 0.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[Math.max(0.55, island.scale[0] * 0.25), 0.06, 10, 28]} />
+          <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.25} roughness={0.35} />
+        </mesh>
+      ) : null}
+
+      {island.effect?.kind === "wings" ? (
+        <mesh position={[0, island.scale[1] * 0.55 + 0.07, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[Math.max(0.55, island.scale[0] * 0.25), 0.06, 10, 28]} />
+          <meshStandardMaterial color="#c9fff0" emissive="#c9fff0" emissiveIntensity={0.35} roughness={0.35} />
+        </mesh>
+      ) : null}
     </RigidBody>
   );
 }
@@ -101,7 +151,14 @@ export function MarshmallowWorld({ level }: { level: LevelDef }) {
       ))}
 
       {level.collectibles.map((c) => (
-        <Collectible key={`${level.id}:${c.id}`} id={c.id} levelId={level.id} position={c.position} />
+        <Collectible
+          key={`${level.id}:${c.id}`}
+          id={c.id}
+          levelId={level.id}
+          position={c.position}
+          kind={c.kind}
+          countsTowardGoal={c.countsTowardGoal}
+        />
       ))}
 
       {level.hazards.map((h) => (

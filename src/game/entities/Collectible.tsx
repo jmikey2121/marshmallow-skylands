@@ -13,10 +13,14 @@ export function Collectible({
   id,
   levelId,
   position,
+  kind = "star",
+  countsTowardGoal = true,
 }: {
   id: string;
   levelId: string;
   position: [number, number, number];
+  kind?: "star" | "sprinkle";
+  countsTowardGoal?: boolean;
 }) {
   const collect = useGameStore((s) => s.collect);
   const collectedIds = useGameStore((s) => s.collectedIds);
@@ -31,36 +35,64 @@ export function Collectible({
     const g = root.current;
     if (!g) return;
     const t = clock.getElapsedTime();
-    g.position.set(base.x, base.y + Math.sin(t * 2.2) * 0.25, base.z);
-    g.rotation.y = t * 1.8;
+    const bob = kind === "sprinkle" ? 0.18 : 0.25;
+    const spin = kind === "sprinkle" ? 2.2 : 1.8;
+    g.position.set(base.x, base.y + Math.sin(t * 2.2) * bob, base.z);
+    g.rotation.y = t * spin;
   });
 
   const key = `${levelId}:${id}`;
   if (collectedIds[key]) return null;
 
+  const isBonusStar = kind === "star" && !countsTowardGoal;
+  const radius = kind === "sprinkle" ? 0.45 : isBonusStar ? 0.7 : 0.6;
+
   return (
     <group>
       <RigidBody type="fixed" colliders={false} position={position}>
         <BallCollider
-          args={[0.6]}
+          args={[radius]}
           sensor
           onIntersectionEnter={(e) => {
             const otherName = e.other.rigidBodyObject?.name;
             if (otherName !== "player") return;
-            collect(key);
-            emitFx("collect", position, 0.7);
-            audio.pickup();
+            collect(key, { kind, countsTowardGoal });
+            if (kind === "sprinkle") {
+              emitFx("sprinkle", position, 0.55);
+              audio.pickupSprinkle();
+            } else {
+              emitFx("collect", position, isBonusStar ? 0.9 : 0.75);
+              audio.pickupStar();
+            }
           }}
         />
       </RigidBody>
 
       <group ref={root}>
-        <Billboard>
-          <mesh>
-            <planeGeometry args={[1.1, 1.1]} />
-            <meshBasicMaterial map={starTex} transparent depthWrite={false} opacity={0.95} />
+        {kind === "sprinkle" ? (
+          <mesh castShadow>
+            <cylinderGeometry args={[0.22, 0.22, 0.08, 18]} />
+            <meshStandardMaterial
+              color="#fff2a8"
+              emissive="#fff2a8"
+              emissiveIntensity={0.25}
+              roughness={0.35}
+              metalness={0.15}
+            />
           </mesh>
-        </Billboard>
+        ) : (
+          <Billboard>
+            <mesh>
+              <planeGeometry args={[isBonusStar ? 1.35 : 1.1, isBonusStar ? 1.35 : 1.1]} />
+              <meshBasicMaterial
+                map={starTex}
+                transparent
+                depthWrite={false}
+                opacity={isBonusStar ? 1 : 0.95}
+              />
+            </mesh>
+          </Billboard>
+        )}
       </group>
     </group>
   );

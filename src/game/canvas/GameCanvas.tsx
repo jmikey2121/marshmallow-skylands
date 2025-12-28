@@ -36,6 +36,7 @@ export function GameCanvas() {
   return (
     <Canvas
       className="absolute inset-0"
+      style={{ touchAction: "none" }}
       shadows={enableShadows}
       dpr={[1, 2]}
       camera={{ fov: cameraFov, near: 0.1, far: 200, position: [0, 7, 12] }}
