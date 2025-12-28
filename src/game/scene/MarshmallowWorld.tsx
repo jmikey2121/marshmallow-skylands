@@ -51,15 +51,19 @@ function useStickerTexture(url: string) {
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, size, size);
 
-        const pad = Math.floor(size * 0.12);
+        // Keep border minimal so the image fills the platform.
+        const pad = Math.floor(size * 0.02);
         const avail = size - pad * 2;
-        const scale = Math.min(avail / bmp.width, avail / bmp.height);
+        // Use "cover" scaling (crop rather than letterbox) to avoid lots of white showing.
+        const scale = Math.max(avail / bmp.width, avail / bmp.height);
         const drawW = Math.max(1, Math.floor(bmp.width * scale));
         const drawH = Math.max(1, Math.floor(bmp.height * scale));
         const dx = Math.floor((size - drawW) / 2);
         const dy = Math.floor((size - drawH) / 2);
 
         ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         ctx.filter = "contrast(170%) saturate(140%)";
         ctx.globalAlpha = 0.98;
         ctx.drawImage(bmp, dx, dy, drawW, drawH);
@@ -94,7 +98,9 @@ function useStickerTexture(url: string) {
 }
 
 function Island({ island }: { island: LevelDef["islands"][number] }) {
-  const decalUrl = getPlatformDecalUrl(island.id);
+  const decalUrl = getPlatformDecalUrl(
+    `${island.id}:${island.position.join(",")}:${island.scale.join(",")}:${island.kind}`
+  );
   const stickerTex = useStickerTexture(decalUrl);
 
   const axis = island.moving?.axis;

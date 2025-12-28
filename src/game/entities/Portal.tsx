@@ -69,6 +69,9 @@ function FalFinishPlatform() {
         obj.receiveShadow = true;
       }
     });
+    // Some generated finish platforms come in inverted.
+    // Rotate BEFORE fitting/grounding so the base sits on the dais.
+    scene.rotateX(Math.PI);
     // Make the castle feel grand: allow it to occupy more vertical space.
     fitToHeightAndGround(scene, 3.2, 0);
     return scene;
@@ -205,9 +208,20 @@ export function Portal({ position }: { position: [number, number, number] }) {
   const completeLevel = useGameStore((s) => s.completeLevel);
   const advanceLevel = useGameStore((s) => s.advanceLevel);
   const lastLevelCompleteAtMs = useGameStore((s) => s.lastLevelCompleteAtMs);
+  const emitFx = useGameStore((s) => s.emitFx);
 
   const ringRoot = useRef<Group | null>(null);
-  const base = useMemo(() => new Vector3(position[0], position[1], position[2]), [position]);
+  const ringMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const portalMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const torusMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const coreMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  // Put the portal ON the finish platform (courtyard height), not inside the model.
+  const PORTAL_OFFSET_Y = 0.8;
+  const portalPos = useMemo(
+    () => [position[0], position[1] + PORTAL_OFFSET_Y, position[2]] as [number, number, number],
+    [position]
+  );
+  const base = useMemo(() => new Vector3(portalPos[0], portalPos[1], portalPos[2]), [portalPos]);
 
   const ringUrl = getPortalRingUrl(levelId);
   void ringUrl;
@@ -218,7 +232,69 @@ export function Portal({ position }: { position: [number, number, number] }) {
     const t = clock.getElapsedTime();
     g.rotation.y = t * 1.4;
     g.position.set(base.x, base.y + Math.sin(t * 2.0) * 0.15, base.z);
+
+    // Rainbow pulse on the finish portal.
+    const hue = ((t * 0.12) % 1 + 1) % 1;
+    const a = active || status === "level-complete";
+    const sat = a ? 0.95 : 0.35;
+    const light = a ? 0.6 : 0.75;
+    const c = new THREE.Color().setHSL(hue, sat, light);
+    const emissive = new THREE.Color().setHSL((hue + 0.08) % 1, sat, Math.min(0.65, light));
+
+    if (ringMatRef.current) {
+      ringMatRef.current.color.copy(c);
+      ringMatRef.current.emissive.copy(emissive);
+    }
+    if (portalMatRef.current) {
+      portalMatRef.current.color.copy(c);
+      portalMatRef.current.emissive.copy(emissive);
+    }
+    if (torusMatRef.current) {
+      torusMatRef.current.color.copy(c);
+      torusMatRef.current.emissive.copy(emissive);
+    }
+    if (coreMatRef.current) {
+      coreMatRef.current.color.copy(new THREE.Color().setHSL((hue + 0.5) % 1, 0.15, 0.98));
+      coreMatRef.current.emissive.copy(new THREE.Color().setHSL(hue, 0.25, 0.95));
+    }
   });
+
+  useEffect(() => {
+    if (status !== "level-complete") return;
+    if (!lastLevelCompleteAtMs) return;
+
+    // Simple deterministic PRNG (so the burst pattern is stable per completion).
+    let seed = (lastLevelCompleteAtMs ^ 0x9e3779b9) >>> 0;
+    const rand = () => {
+      seed = (seed + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+
+    const start = performance.now();
+    const tick = window.setInterval(() => {
+      const age = performance.now() - start;
+      if (age > 900) return;
+
+      // Burst near the ring, slightly above ground.
+      const bursts = 2 + Math.floor(rand() * 3);
+      for (let i = 0; i < bursts; i++) {
+        const ang = rand() * Math.PI * 2;
+        const r = 0.35 + rand() * 1.25;
+        const x = base.x + Math.cos(ang) * r;
+        const z = base.z + Math.sin(ang) * r;
+        const y = base.y + 0.65 + rand() * 2.1;
+        emitFx("sprinkle", [x, y, z], 0.65 + rand() * 0.35);
+      }
+    }, 120);
+
+    const stop = window.setTimeout(() => window.clearInterval(tick), 950);
+    return () => {
+      window.clearTimeout(stop);
+      window.clearInterval(tick);
+    };
+  }, [base.x, base.y, base.z, emitFx, lastLevelCompleteAtMs, status]);
 
   useEffect(() => {
     if (status !== "level-complete") return;
@@ -241,7 +317,7 @@ export function Portal({ position }: { position: [number, number, number] }) {
 
   return (
     <group>
-      <RigidBody type="fixed" colliders={false} position={position}>
+      <RigidBody type="fixed" colliders={false} position={portalPos}>
         <BallCollider
           args={[1.6]}
           sensor
@@ -278,9 +354,26 @@ export function Portal({ position }: { position: [number, number, number] }) {
 
       {/* Portal FX (spins/floats) */}
       <group ref={ringRoot}>
+        {/* Ground marker so it's obvious where to go */}
+        <mesh position={[0, -0.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.75, 1.55, 40]} />
+          <meshStandardMaterial
+            ref={ringMatRef}
+            color="#ffffff"
+            emissive="#b9d6ff"
+            emissiveIntensity={active ? 0.55 : 0.18}
+            transparent
+            opacity={active ? 0.85 : 0.35}
+            roughness={0.55}
+            metalness={0.0}
+            depthWrite={false}
+          />
+        </mesh>
+
         <mesh position={[0, 2.8, 0]}>
           <cylinderGeometry args={[0.35, 1.05, 6.2, 16, 1, true]} />
           <meshStandardMaterial
+            ref={portalMatRef}
             color="#b9d6ff"
             emissive="#b9d6ff"
             emissiveIntensity={ringEmissive}
@@ -296,6 +389,7 @@ export function Portal({ position }: { position: [number, number, number] }) {
         <mesh>
           <torusGeometry args={[1.25, 0.2, 10, 28]} />
           <meshStandardMaterial
+            ref={torusMatRef}
             color="#b9d6ff"
             emissive="#b9d6ff"
             emissiveIntensity={torusEmissive}
@@ -308,6 +402,7 @@ export function Portal({ position }: { position: [number, number, number] }) {
         <mesh>
           <sphereGeometry args={[0.55, 16, 16]} />
           <meshStandardMaterial
+            ref={coreMatRef}
             color="#ffffff"
             emissive="#ffffff"
             emissiveIntensity={active ? 0.2 : 0.05}

@@ -23,9 +23,27 @@ let touchJustPressed = false;
 let touchJustReleased = false;
 let touchPointerId: number | null = null;
 
+let touchStickX = 0;
+let touchStickZ = 0;
+
+let jumpButtonDown = false;
+let jumpButtonJustPressed = false;
+let jumpButtonJustReleased = false;
+
 function isInteractiveTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
-  return !!target.closest("button,a,input,select,textarea,label");
+  return !!target.closest("button,a,input,select,textarea,label,[data-ml-nojump='1']");
+}
+
+export function setTouchMove(moveX: number, moveZ: number) {
+  touchStickX = moveX;
+  touchStickZ = moveZ;
+}
+
+export function setTouchJumpButtonDown(down: boolean) {
+  if (down && !jumpButtonDown) jumpButtonJustPressed = true;
+  if (!down && jumpButtonDown) jumpButtonJustReleased = true;
+  jumpButtonDown = down;
 }
 
 function onKeyDown(e: KeyboardEvent) {
@@ -94,11 +112,11 @@ export function pollKeyboard(): KeyboardFrameInput {
   const left = keysDown.has("KeyA") || keysDown.has("ArrowLeft");
   const right = keysDown.has("KeyD") || keysDown.has("ArrowRight");
 
-  const moveX = (right ? 1 : 0) + (left ? -1 : 0);
-  const moveZ = (back ? 1 : 0) + (forward ? -1 : 0);
+  const moveX = (right ? 1 : 0) + (left ? -1 : 0) + touchStickX;
+  const moveZ = (back ? 1 : 0) + (forward ? -1 : 0) + touchStickZ;
 
-  const jumpPressed = justPressed.has("Space") || touchJustPressed;
-  const jumpReleased = justReleased.has("Space") || touchJustReleased;
+  const jumpPressed = justPressed.has("Space") || touchJustPressed || jumpButtonJustPressed;
+  const jumpReleased = justReleased.has("Space") || touchJustReleased || jumpButtonJustReleased;
   const resetPressed = justPressed.has("KeyR");
   const resetReleased = justReleased.has("KeyR");
   const pausePressed = justPressed.has("Escape");
@@ -113,12 +131,15 @@ export function pollKeyboard(): KeyboardFrameInput {
   touchJustPressed = false;
   touchJustReleased = false;
 
+  jumpButtonJustPressed = false;
+  jumpButtonJustReleased = false;
+
   return {
     moveX,
     moveZ,
     runHeld: keysDown.has("ShiftLeft") || keysDown.has("ShiftRight"),
     jumpPressed,
-    jumpHeld: keysDown.has("Space") || touchDown,
+    jumpHeld: keysDown.has("Space") || touchDown || jumpButtonDown,
     jumpReleased,
     resetPressed,
     resetHeld: keysDown.has("KeyR"),

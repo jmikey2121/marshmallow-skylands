@@ -127,13 +127,11 @@ export function getPlatformUrl(params: { kind: "marshmallow" | "gelatin" | "cand
 }
 
 export function getPlatformDecalUrl(key: string) {
-  // Mix in character previews and a few collectible/prop images as a fun "sticker" on platforms.
-  // This is applied as a mesh plane (not a camera-facing billboard).
+  // Character previews + marshmallow/toasted platform textures.
+  // This is applied directly as a mesh map so it wraps naturally.
   const charPreviews = GENERATED_CHARACTERS.map((c) => c.previewUrl);
-  const collectibles = GENERATED_URLS_BY_CATEGORY.collectibles;
-  const props = GENERATED_URLS_BY_CATEGORY.props;
-
-  const pool = [...charPreviews, ...collectibles.slice(0, 12), ...props.slice(0, 12)];
+  const platforms = GENERATED_URLS_BY_CATEGORY.platforms;
+  const pool = [...charPreviews, ...platforms];
   return withCacheBust(pickFromList(`platformDecal:${key}`, pool));
 }
 

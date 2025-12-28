@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useGameStore } from "@/game/state/store";
 import { useFpsText } from "@/game/utils/perf";
 import { getHudStarIconUrl } from "@/game/assets/gameAssets";
+import { TouchControls } from "@/game/ui/TouchControls";
 
 function formatTime(sec: number) {
   const m = Math.floor(sec / 60);
@@ -33,49 +34,6 @@ export function HUD() {
   const fxToken = useGameStore((s) => s.fxToken);
   const lastFx = useGameStore((s) => s.lastFx);
 
-  const isTouchDevice = useMemo(() => {
-    if (typeof navigator === "undefined") return false;
-    return (navigator.maxTouchPoints ?? 0) > 0;
-  }, []);
-
-  const debugTiltEnabled = useMemo(() => {
-    if (typeof window === "undefined") return false;
-    return new URLSearchParams(window.location.search).has("debugTilt");
-  }, []);
-
-  const [tiltDebug, setTiltDebug] = useState<
-    | null
-    | {
-        rollDeg: number;
-        pitchDeg: number;
-        baseRollDeg: number;
-        basePitchDeg: number;
-        rollOff: number;
-        pitchOff: number;
-        axisXRaw: number;
-        axisZRaw: number;
-        axisXFilt: number;
-        axisZFilt: number;
-        moveX: number;
-        moveZ: number;
-      }
-  >(null);
-
-  useEffect(() => {
-    if (!debugTiltEnabled) return;
-
-    const onTilt = (e: Event) => {
-      const ce = e as CustomEvent;
-      const d = ce.detail as typeof tiltDebug;
-      if (!d) return;
-      // Only keep the fields we display.
-      setTiltDebug(d);
-    };
-
-    window.addEventListener("ml-tilt-debug", onTilt);
-    return () => window.removeEventListener("ml-tilt-debug", onTilt);
-  }, [debugTiltEnabled]);
-
   const [collectPopId, setCollectPopId] = useState(0);
   const [showPlusOne, setShowPlusOne] = useState(false);
 
@@ -96,6 +54,7 @@ export function HUD() {
 
   return (
     <div className="pointer-events-none absolute inset-0">
+      <TouchControls />
       <div className="pointer-events-auto absolute left-2 top-2 max-w-[92vw] rounded-xl border border-foreground/15 bg-background/70 px-2 py-2 backdrop-blur sm:left-4 sm:top-4 sm:px-3">
         <div className="text-xs font-medium sm:text-sm">{levelName || ""}</div>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-foreground/70 sm:text-sm">
@@ -143,43 +102,9 @@ export function HUD() {
           >
             FPS
           </button>
-
-          {isTouchDevice ? (
-            <button
-              type="button"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new Event("ml-calibrate-gyro"));
-                }
-              }}
-              className="rounded-full border border-foreground/15 px-3 py-1 text-xs"
-            >
-              Re-center
-            </button>
-          ) : null}
         </div>
         {showFps ? <div className="mt-1 text-xs text-foreground/70">{fpsText}</div> : null}
         <div className="mt-1 hidden text-xs text-foreground/60 sm:block">WASD, Space, Shift, R, Esc</div>
-
-        {debugTiltEnabled && tiltDebug ? (
-          <div className="mt-2 rounded-xl border border-foreground/15 bg-background/60 px-2 py-2 text-[11px] text-foreground/70">
-            <div className="font-mono text-[10px] tracking-[0.25em] text-foreground/60">TILT DEBUG</div>
-            <div className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1 font-mono">
-              <div>roll: {tiltDebug.rollDeg.toFixed(1)}°</div>
-              <div>pitch: {tiltDebug.pitchDeg.toFixed(1)}°</div>
-              <div>baseR: {tiltDebug.baseRollDeg.toFixed(1)}°</div>
-              <div>baseP: {tiltDebug.basePitchDeg.toFixed(1)}°</div>
-              <div>offR: {tiltDebug.rollOff.toFixed(1)}°</div>
-              <div>offP: {tiltDebug.pitchOff.toFixed(1)}°</div>
-              <div>rawX: {tiltDebug.axisXRaw.toFixed(2)}</div>
-              <div>rawZ: {tiltDebug.axisZRaw.toFixed(2)}</div>
-              <div>fX: {tiltDebug.axisXFilt.toFixed(2)}</div>
-              <div>fZ: {tiltDebug.axisZFilt.toFixed(2)}</div>
-              <div>moveX: {tiltDebug.moveX.toFixed(2)}</div>
-              <div>moveZ: {tiltDebug.moveZ.toFixed(2)}</div>
-            </div>
-          </div>
-        ) : null}
       </div>
 
       {status === "level-complete" ? (

@@ -160,9 +160,6 @@ export function StartOverlay() {
                 type="button"
                 className="retro-press mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-foreground font-mono text-sm tracking-[0.25em] text-background"
                 onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.dispatchEvent(new Event("ml-request-motion-permission"));
-                  }
                   if (dontShowAgain && typeof window !== "undefined") {
                     window.localStorage.setItem(STORAGE_KEY, "1");
                   }

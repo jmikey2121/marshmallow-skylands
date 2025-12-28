@@ -53,23 +53,6 @@ export function Player() {
     return (navigator.maxTouchPoints ?? 0) > 0;
   }, []);
 
-  const gyroMoveX = useRef(0);
-  const gyroMoveZ = useRef(0);
-  const gyroPermissionGranted = useRef(false);
-  const gyroPermissionInFlight = useRef(false);
-  const gyroNeedsCalibration = useRef(true);
-  const gyroBaselineRollDeg = useRef<number | null>(null);
-  const gyroBaselinePitchDeg = useRef<number | null>(null);
-  const gyroFilteredX = useRef(0);
-  const gyroFilteredZ = useRef(0);
-  const gyroLastSampleAtMs = useRef<number | null>(null);
-  const gyroCalibUntilMs = useRef<number | null>(null);
-  const gyroCalibSumRoll = useRef(0);
-  const gyroCalibSumPitch = useRef(0);
-  const gyroCalibCount = useRef(0);
-  const lastMotionAtMs = useRef(0);
-  const lastTiltDebugAtMs = useRef(0);
-
   const touchCamVelDir = useRef(new Vector3(0, 0, -1));
   const touchCamYawTarget = useRef(0);
 
@@ -91,338 +74,12 @@ export function Player() {
   }, []);
 
   useEffect(() => {
-    if (!isTouchDevice) return;
-
-    let onOrientation: ((e: DeviceOrientationEvent) => void) | null = null;
-    let onMotion: ((e: DeviceMotionEvent) => void) | null = null;
-
-    const getScreenAngle = () => {
-      const w = window as unknown as { orientation?: number };
-      const so = window.screen?.orientation as ScreenOrientation | undefined;
-      const angle = (so && typeof so.angle === "number" ? so.angle : w.orientation) ?? 0;
-      const a = ((Math.round(angle / 90) * 90) % 360 + 360) % 360;
-      return (a === 0 || a === 90 || a === 180 || a === 270 ? a : 0) as 0 | 90 | 180 | 270;
-    };
-
-    const remap2 = (x: number, y: number, angle: 0 | 90 | 180 | 270) => {
-      switch (angle) {
-        case 90:
-          return { x: y, y: -x };
-        case 180:
-          return { x: -x, y: -y };
-        case 270:
-          return { x: -y, y: x };
-        default:
-          return { x, y };
-      }
-    };
-
-    const DEG = 180 / Math.PI;
-    const clamp01 = (v: number) => clamp(v, 0, 1);
-    const sign = (v: number) => (v < 0 ? -1 : 1);
-
-    // Tuning constants (can be moved to a store/settings later).
-    const CAL_MS = 600;
-    // Larger tau = slower / smoother tilt response.
-    // Keep this fairly responsive; we add additional smoothing/decay rules below.
-    const FILTER_TAU_SEC = 0.28;
-    // Make tilt feel natural and proportional:
-    // - small tilts give small movement (gentle)
-    // - larger tilts ramp up to strong movement
-    const DEADZONE_DEG = 1.8;
-    const MAX_TILT_DEG = 38.0;
-    const EXPO = 1.55;
-    // Overall gyro strength (lower = slower movement).
-    const AXIS_CAP = 0.78;
-
-    const beginCalibration = (nowMs: number) => {
-      gyroNeedsCalibration.current = false;
-      gyroCalibUntilMs.current = nowMs + CAL_MS;
-      gyroCalibSumRoll.current = 0;
-      gyroCalibSumPitch.current = 0;
-      gyroCalibCount.current = 0;
-      gyroMoveX.current = 0;
-      gyroMoveZ.current = 0;
-      gyroFilteredX.current = 0;
-      gyroFilteredZ.current = 0;
-      gyroLastSampleAtMs.current = null;
-    };
-
-    const axisFromTiltDeg = (tiltDeg: number) => {
-      const a = Math.abs(tiltDeg);
-      if (a <= DEADZONE_DEG) return 0;
-      const n = clamp01((a - DEADZONE_DEG) / Math.max(0.001, MAX_TILT_DEG - DEADZONE_DEG));
-      const curved = Math.pow(n, EXPO);
-      return sign(tiltDeg) * curved;
-    };
-
-    const applyTiltAngles = (rollDeg: number, pitchDeg: number, nowMs: number) => {
-      // Start a calibration session if requested.
-      if (gyroNeedsCalibration.current) {
-        gyroBaselineRollDeg.current = null;
-        gyroBaselinePitchDeg.current = null;
-        beginCalibration(nowMs);
-      }
-
-      // Calibration window: average samples to find a stable baseline.
-      if (gyroCalibUntilMs.current !== null) {
-        gyroCalibSumRoll.current += rollDeg;
-        gyroCalibSumPitch.current += pitchDeg;
-        gyroCalibCount.current += 1;
-
-        if (nowMs >= gyroCalibUntilMs.current) {
-          const n = Math.max(1, gyroCalibCount.current);
-          gyroBaselineRollDeg.current = gyroCalibSumRoll.current / n;
-          gyroBaselinePitchDeg.current = gyroCalibSumPitch.current / n;
-          gyroCalibUntilMs.current = null;
-        }
-
-        // During calibration we output zero movement.
-        gyroMoveX.current = 0;
-        gyroMoveZ.current = 0;
-        gyroLastSampleAtMs.current = nowMs;
-        return;
-      }
-
-      if (gyroBaselineRollDeg.current === null || gyroBaselinePitchDeg.current === null) {
-        // No baseline yet; keep neutral.
-        gyroMoveX.current = 0;
-        gyroMoveZ.current = 0;
-        gyroLastSampleAtMs.current = nowMs;
-        return;
-      }
-
-      const dtSec = (() => {
-        const last = gyroLastSampleAtMs.current;
-        gyroLastSampleAtMs.current = nowMs;
-        if (last === null) return 0;
-        return Math.max(0, Math.min(0.1, (nowMs - last) / 1000));
-      })();
-
-      const rollOff = rollDeg - gyroBaselineRollDeg.current;
-      const pitchOff = pitchDeg - gyroBaselinePitchDeg.current;
-
-      const axisXRaw = axisFromTiltDeg(rollOff) * AXIS_CAP;
-      const axisZRaw = axisFromTiltDeg(pitchOff) * AXIS_CAP;
-
-      // Filtering rules to avoid the "edge lock" feel:
-      // - Respond faster when reversing direction.
-      // - Decay quickly to neutral when raw input is neutral.
-      // This prevents small residual filtered tilt from requiring a large counter-tilt.
-      const updateAxis = (raw: number, filtered: number) => {
-        if (dtSec <= 0) return raw;
-
-        const isNeutral = Math.abs(raw) < 1e-4;
-        const isReversing = !isNeutral && Math.sign(raw) !== Math.sign(filtered) && Math.abs(filtered) > 0.02;
-        const tau = isNeutral ? 0.10 : isReversing ? 0.12 : FILTER_TAU_SEC;
-        const t = 1 - Math.exp(-dtSec / Math.max(0.001, tau));
-        return filtered + (raw - filtered) * t;
-      };
-
-      gyroFilteredX.current = updateAxis(axisXRaw, gyroFilteredX.current);
-      gyroFilteredZ.current = updateAxis(axisZRaw, gyroFilteredZ.current);
-
-      gyroMoveX.current = gyroFilteredX.current;
-      // Our input convention uses moveZ where negative means forward.
-      gyroMoveZ.current = -gyroFilteredZ.current;
-
-      // Optional debug stream (enabled via ?debugTilt=1)
-      if (nowMs - lastTiltDebugAtMs.current > 60) {
-        lastTiltDebugAtMs.current = nowMs;
-        const hasDebug =
-          typeof window !== "undefined" && new URLSearchParams(window.location.search).has("debugTilt");
-        if (hasDebug) {
-          window.dispatchEvent(
-            new CustomEvent("ml-tilt-debug", {
-              detail: {
-                nowMs,
-                rollDeg,
-                pitchDeg,
-                baseRollDeg: gyroBaselineRollDeg.current,
-                basePitchDeg: gyroBaselinePitchDeg.current,
-                rollOff,
-                pitchOff,
-                axisXRaw,
-                axisZRaw,
-                axisXFilt: gyroFilteredX.current,
-                axisZFilt: gyroFilteredZ.current,
-                moveX: gyroMoveX.current,
-                moveZ: gyroMoveZ.current,
-              },
-            })
-          );
-        }
-      }
-    };
-
-    const installOrientationListener = () => {
-      if (onOrientation) return;
-      onOrientation = (e: DeviceOrientationEvent) => {
-        // Prefer devicemotion (gravity vector). Only use orientation if motion isn't arriving.
-        const nowMs = performance.now();
-        if (nowMs - lastMotionAtMs.current < 250) return;
-
-        // gamma: left/right tilt, beta: forward/back tilt (degrees)
-        const gamma = e.gamma ?? 0;
-        const beta = e.beta ?? 0;
-
-        const angle = getScreenAngle();
-        const { x: rollDeg, y: pitchDeg } = remap2(gamma, beta, angle);
-        applyTiltAngles(rollDeg, pitchDeg, nowMs);
-      };
-      window.addEventListener("deviceorientation", onOrientation, { passive: true });
-    };
-
-    // Fallback: some browsers/devices gate or fail to emit deviceorientation.
-    // devicemotion often still works (or is the one that gets permission).
-    const installMotionListener = () => {
-      if (onMotion) return;
-      onMotion = (e: DeviceMotionEvent) => {
-        const g = e.accelerationIncludingGravity;
-        if (!g) return;
-        const ax = g.x ?? 0;
-        const ay = g.y ?? 0;
-        const az = g.z ?? 0;
-
-        const nowMs = performance.now();
-        const angle = getScreenAngle();
-        const { x: sx, y: sy } = remap2(ax, ay, angle);
-
-        // Convert gravity vector into stable "tilt angles".
-        // We care about roll/pitch only; z stays in device axis (screen rotation is around z).
-        const rollDeg = Math.atan2(sx, -az) * DEG;
-        const pitchDeg = Math.atan2(sy, -az) * DEG;
-
-        applyTiltAngles(rollDeg, pitchDeg, nowMs);
-
-        // Keep a timestamp so orientation events don't fight motion events.
-        lastMotionAtMs.current = nowMs;
-      };
-      window.addEventListener("devicemotion", onMotion, { passive: true });
-    };
-
-    const requestPermissionFromGesture = async () => {
-      if (gyroPermissionGranted.current) return;
-      if (gyroPermissionInFlight.current) return;
-      gyroPermissionInFlight.current = true;
-
-      const DOE = (window as unknown as { DeviceOrientationEvent?: unknown }).DeviceOrientationEvent as
-        | (typeof DeviceOrientationEvent & { requestPermission?: () => Promise<"granted" | "denied"> })
-        | undefined;
-
-      const DME = (window as unknown as { DeviceMotionEvent?: unknown }).DeviceMotionEvent as
-        | (typeof DeviceMotionEvent & { requestPermission?: () => Promise<"granted" | "denied"> })
-        | undefined;
-
-      // iOS: these must be called from a user gesture.
-      const needDOE = DOE && typeof DOE.requestPermission === "function";
-      const needDME = DME && typeof DME.requestPermission === "function";
-
-      try {
-        const doeRes = needDOE ? await DOE.requestPermission!() : "granted";
-        const dmeRes = needDME ? await DME.requestPermission!() : "granted";
-
-        // Allow either sensor source to unlock controls.
-        const ok = doeRes === "granted" || dmeRes === "granted";
-        if (!ok) return;
-
-        gyroPermissionGranted.current = true;
-      } catch {
-        return;
-      } finally {
-        gyroPermissionInFlight.current = false;
-      }
-
-      installOrientationListener();
-      installMotionListener();
-
-      // Once permission is granted, start a fresh calibration window.
-      gyroNeedsCalibration.current = true;
-    };
-
-    const hasIOSPermissionGate = (() => {
-      const DOE = (window as unknown as { DeviceOrientationEvent?: unknown }).DeviceOrientationEvent as
-        | (typeof DeviceOrientationEvent & { requestPermission?: () => Promise<"granted" | "denied"> })
-        | undefined;
-      const DME = (window as unknown as { DeviceMotionEvent?: unknown }).DeviceMotionEvent as
-        | (typeof DeviceMotionEvent & { requestPermission?: () => Promise<"granted" | "denied"> })
-        | undefined;
-      return (
-        (DOE && typeof DOE.requestPermission === "function") ||
-        (DME && typeof DME.requestPermission === "function")
-      );
-    })();
-
-    // Trigger permission prompt from a user gesture.
-    const onFirstPointerDown = (e: PointerEvent) => {
-      if (e.pointerType !== "touch") return;
-      void requestPermissionFromGesture();
-    };
-    const onFirstTouchStart = () => {
-      void requestPermissionFromGesture();
-    };
-    const onFirstClick = () => {
-      void requestPermissionFromGesture();
-    };
-
-    const onExplicitRequest = () => {
-      void requestPermissionFromGesture();
-    };
-
-    const onExplicitCalibrate = () => {
-      gyroNeedsCalibration.current = true;
-    };
-
-    window.addEventListener("pointerdown", onFirstPointerDown, { passive: true });
-    window.addEventListener("touchstart", onFirstTouchStart, { passive: true });
-    window.addEventListener("click", onFirstClick, { passive: true });
-    window.addEventListener("ml-request-motion-permission", onExplicitRequest);
-    window.addEventListener("ml-calibrate-gyro", onExplicitCalibrate);
-
-    // Non-iOS browsers usually don't require permission; start listening immediately.
-    if (!hasIOSPermissionGate) {
-      installOrientationListener();
-      installMotionListener();
-      gyroPermissionGranted.current = true;
-      gyroNeedsCalibration.current = true;
-    }
-
-    return () => {
-      window.removeEventListener("pointerdown", onFirstPointerDown);
-      window.removeEventListener("touchstart", onFirstTouchStart);
-      window.removeEventListener("click", onFirstClick);
-      window.removeEventListener("ml-request-motion-permission", onExplicitRequest);
-      window.removeEventListener("ml-calibrate-gyro", onExplicitCalibrate);
-      if (onOrientation) window.removeEventListener("deviceorientation", onOrientation);
-      if (onMotion) window.removeEventListener("devicemotion", onMotion);
-      gyroMoveX.current = 0;
-      gyroMoveZ.current = 0;
-      gyroBaselineRollDeg.current = null;
-      gyroBaselinePitchDeg.current = null;
-      gyroFilteredX.current = 0;
-      gyroFilteredZ.current = 0;
-      gyroLastSampleAtMs.current = null;
-      gyroCalibUntilMs.current = null;
-      gyroCalibSumRoll.current = 0;
-      gyroCalibSumPitch.current = 0;
-      gyroCalibCount.current = 0;
-    };
-  }, [isTouchDevice]);
-
-  useEffect(() => {
-    if (!isTouchDevice) return;
-    if (status !== "playing") return;
-    // When gameplay starts, re-calibrate so the player's current hold angle is neutral.
-    gyroNeedsCalibration.current = true;
-  }, [isTouchDevice, status]);
-
-  useEffect(() => {
     const el = gl.domElement;
     let dragging = false;
     let lastX = 0;
 
     const onDown = (e: PointerEvent) => {
-      // Touch is reserved for gameplay (tap to jump) + gyro steering.
+      // Touch is reserved for gameplay (on-screen controls).
       if (e.pointerType === "touch") return;
       if (e.button !== 0) return;
       dragging = true;
@@ -611,16 +268,9 @@ export function Player() {
       rawGrounded ||
       (now <= groundedGraceUntilMs.current && v.y <= 1.2);
 
-    // Touch devices: allow gyro tilt movement both grounded and airborne.
-    // We blend keyboard + gyro so external keyboards still work on iPad, etc.
-    let moveX = input.moveX;
-    let moveZ = input.moveZ;
-    const gyroX = gyroMoveX.current;
-    const gyroZ = gyroMoveZ.current;
-    if (isTouchDevice) {
-      moveX = clamp(input.moveX + gyroX, -1, 1);
-      moveZ = clamp(input.moveZ + gyroZ, -1, 1);
-    }
+    // Input: keyboard + touch joystick (provided via pollKeyboard).
+    const moveX = clamp(input.moveX, -1, 1);
+    const moveZ = clamp(input.moveZ, -1, 1);
 
     // 360 controls: translate input into world-space based on camera yaw.
     cameraForward.current
@@ -634,7 +284,6 @@ export function Player() {
       .addScaledVector(tmpRight, moveX)
       .addScaledVector(tmpForward, forwardInput);
 
-    const usingTilt = isTouchDevice && Math.abs(gyroX) + Math.abs(gyroZ) > 0.02;
     let tuning = getTuning(selectedCharacter);
 
     // Global grounded feel: slightly slower walk/run and less instant snap.
@@ -644,16 +293,6 @@ export function Player() {
         baseSpeed: tuning.baseSpeed * 0.85,
         runSpeed: tuning.runSpeed * 0.85,
         groundAccel: tuning.groundAccel * 0.85,
-      };
-    }
-    if (usingTilt) {
-      // Mobile tilt: reduce snap by lowering both speed and accel.
-      tuning = {
-        ...tuning,
-        baseSpeed: tuning.baseSpeed * 0.6,
-        runSpeed: tuning.runSpeed * 0.6,
-        groundAccel: tuning.groundAccel * 0.55,
-        airAccel: tuning.airAccel * 0.5,
       };
     }
     const next = stepController({
@@ -866,9 +505,9 @@ export function Player() {
       enabledRotations={[false, false, false]}
       linearDamping={0.6}
       angularDamping={1}
-      friction={0.8}
+      friction={0.25}
     >
-      <CapsuleCollider args={[0.55, 0.35]} friction={0.8} restitution={0} />
+      <CapsuleCollider args={[0.55, 0.35]} friction={0.25} restitution={0} />
       <group ref={avatarGroup}>
         <GeneratedCharacterAvatar characterId={selectedCharacter} velRef={avatarVel}>
           <group ref={wingsRoot} visible={false} position={[0, 0.22, 0]}>

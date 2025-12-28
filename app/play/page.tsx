@@ -10,7 +10,7 @@ import { StartOverlay } from "@/game/ui/StartOverlay";
 
 export default function PlayPage() {
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-background text-foreground">
+    <div className="relative h-[100dvh] w-[100dvw] overflow-hidden bg-background text-foreground">
       <GameErrorBoundary>
         <GameCanvas />
         <HUD />

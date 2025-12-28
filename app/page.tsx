@@ -19,8 +19,8 @@ export default function Home() {
   }, [hydrate]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center gap-8 px-6 py-12">
+    <div className="min-h-[100dvh] bg-background text-foreground">
+      <main className="mx-auto flex min-h-[100dvh] w-full max-w-3xl flex-col justify-center gap-8 px-6 py-12">
         <header className="space-y-2">
           <h1 className="text-balance text-4xl font-semibold tracking-tight">
             Marshmallow Skylands

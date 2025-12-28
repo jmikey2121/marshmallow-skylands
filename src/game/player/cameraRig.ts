@@ -16,8 +16,8 @@ export function computeDesiredCamera(playerPos: Vector3, playerVel: Vector3, for
   const behind = forward.clone().multiplyScalar(-1);
   const camPos = playerPos
     .clone()
-    .add(new Vector3(0, 3.2, 0))
-    .add(behind.multiplyScalar(7.5));
+    .add(new Vector3(0, 3.0, 0))
+    .add(behind.multiplyScalar(6.2));
 
   const lookAt = playerPos.clone().add(new Vector3(0, 1.4, 0));
   return { camPos, lookAt };
