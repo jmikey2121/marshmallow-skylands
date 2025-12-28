@@ -15,7 +15,7 @@ export type ControllerTuning = {
 };
 
 export function getTuning(character: CharacterId): ControllerTuning {
-  if (character === "reindeer") {
+  if (character === "reindeer" || character.includes("reindeer")) {
     return {
       baseSpeed: 6.4,
       runSpeed: 9.2,
@@ -30,7 +30,7 @@ export function getTuning(character: CharacterId): ControllerTuning {
     };
   }
 
-  if (character === "golden") {
+  if (character === "golden" || character.includes("golden")) {
     return {
       baseSpeed: 6.3,
       runSpeed: 9.0,
@@ -130,8 +130,8 @@ export function stepController(p: StepParams) {
   const dirZ = dirLen > 0 ? moveZ / dirLen : 0;
 
   const targetSpeed = runHeld ? tuning.runSpeed : tuning.baseSpeed;
-  const desiredVX = grounded ? 0 : dirX * targetSpeed;
-  const desiredVZ = grounded ? 0 : dirZ * targetSpeed;
+  const desiredVX = dirX * targetSpeed;
+  const desiredVZ = dirZ * targetSpeed;
   const accel = grounded ? tuning.groundAccel : tuning.airAccel;
 
   const nextVX = moveToward(currentVel.x, desiredVX, accel * dt);

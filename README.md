@@ -171,7 +171,7 @@ This repo includes a production Docker image and a `docker-compose.yml` that run
 ### Prereqs
 
 - A Cloudflare Tunnel already created in Zero Trust
-- A Public Hostname mapping set in Cloudflare:
+- A Public Hostname mapping set in Cloudflare (common dashboard-managed setup):
 	- Hostname: `marshmallow.seemyticker.com`
 	- Service: `http://localhost:3000` (cloudflared shares the app container network namespace)
 

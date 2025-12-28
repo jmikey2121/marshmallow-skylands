@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2025-12-28T14:31:58.958Z",
+  "endpointId": "fal-ai/triposr",
+  "items": [
+    {
+      "id": "char_01_unicorn_marshmallow",
+      "sourcePng": "generated/characters/char_01_unicorn_marshmallow_v4.png",
+      "glb": "generated/models/characters/char_01_unicorn_marshmallow.glb"
+    },
+    {
+      "id": "char_02_reindeer_cloud",
+      "sourcePng": "generated/characters/char_02_reindeer_cloud_v4.png",
+      "glb": "generated/models/characters/char_02_reindeer_cloud.glb"
+    },
+    {
+      "id": "char_03_golden_marshmallow",
+      "sourcePng": "generated/characters/char_03_golden_marshmallow_v4.png",
+      "glb": "generated/models/characters/char_03_golden_marshmallow.glb"
+    },
+    {
+      "id": "char_04_jelly_blob",
+      "sourcePng": "generated/characters/char_04_jelly_blob_v4.png",
+      "glb": "generated/models/characters/char_04_jelly_blob.glb"
+    },
+    {
+      "id": "char_05_cotton_candy_dragon",
+      "sourcePng": "generated/characters/char_05_cotton_candy_dragon_v4.png",
+      "glb": "generated/models/characters/char_05_cotton_candy_dragon.glb"
+    },
+    {
+      "id": "char_06_sprinkle_bunny",
+      "sourcePng": "generated/characters/char_06_sprinkle_bunny_v4.png",
+      "glb": "generated/models/characters/char_06_sprinkle_bunny.glb"
+    },
+    {
+      "id": "char_07_star_sprite",
+      "sourcePng": "generated/characters/char_07_star_sprite_v4.png",
+      "glb": "generated/models/characters/char_07_star_sprite.glb"
+    },
+    {
+      "id": "char_08_gumdrop_golem",
+      "sourcePng": "generated/characters/char_08_gumdrop_golem_v4.png",
+      "glb": "generated/models/characters/char_08_gumdrop_golem.glb"
+    },
+    {
+      "id": "char_09_muffin_owl",
+      "sourcePng": "generated/characters/char_09_muffin_owl_v4.png",
+      "glb": "generated/models/characters/char_09_muffin_owl.glb"
+    },
+    {
+      "id": "char_10_peppermint_fox",
+      "sourcePng": "generated/characters/char_10_peppermint_fox_v4.png",
+      "glb": "generated/models/characters/char_10_peppermint_fox.glb"
+    }
+  ]
+}

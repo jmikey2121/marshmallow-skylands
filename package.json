@@ -9,7 +9,13 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "gen:sky": "node scripts/generate-sky-images.js"
+    "gen:sky": "node scripts/generate-sky-images.js",
+    "gen:chars": "node scripts/generate-fal-character-concepts.js",
+    "gen:chars3d": "node scripts/generate-fal-character-glbs.js",
+    "gen:assets": "node scripts/generate-fal-assets.js",
+    "gen:goals3d": "node scripts/generate-fal-goal-glbs.js",
+    "build:asset-registry": "node scripts/build-generated-asset-registry.js",
+    "build:asset-alignment": "node scripts/build-generated-asset-alignment.js"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
@@ -26,6 +32,7 @@
     "zustand": "^5.0.9"
   },
   "devDependencies": {
+    "@fal-ai/client": "^1.8.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -34,6 +41,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
     "jsdom": "^27.3.0",
+    "pngjs": "^7.0.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.0.16"

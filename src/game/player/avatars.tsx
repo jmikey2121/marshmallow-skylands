@@ -9,7 +9,7 @@ type AvatarProps = {
   children?: React.ReactNode;
 };
 
-function useIdleAndLean(g: React.RefObject<THREE.Group | null>, velRef: AvatarProps["velRef"]) {
+export function useIdleAndLean(g: React.RefObject<THREE.Group | null>, velRef: AvatarProps["velRef"]) {
   const yaw = useRef(0);
 
   useFrame(({ clock }, dt) => {

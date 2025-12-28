@@ -23,8 +23,8 @@ function baseParams(overrides: Partial<Parameters<typeof stepController>[0]> = {
   };
 }
 
-describe("stepController - ground movement disabled", () => {
-  it("does not accelerate horizontally while grounded, even with input", () => {
+describe("stepController - movement", () => {
+  it("accelerates horizontally while grounded with input", () => {
     const p = baseParams({
       grounded: true,
       moveX: 1,
@@ -33,7 +33,7 @@ describe("stepController - ground movement disabled", () => {
     });
 
     const out = stepController(p);
-    expect(out.x).toBe(0);
+    expect(out.x).toBeGreaterThan(0);
     expect(out.z).toBe(0);
   });
 

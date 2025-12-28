@@ -1,0 +1,2600 @@
+{
+  "generatedAt": "2025-12-28T14:41:09.766Z",
+  "variants": 1,
+  "filters": {
+    "category": null,
+    "model": null,
+    "limit": null
+  },
+  "items": [
+    {
+      "id": "platform_01_marshmallow_tile",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, square platform tile chunk with beveled edges, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122800,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_01_marshmallow_tile.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_02_marshmallow_slab",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rectangular platform slab chunk with beveled edges, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122810,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_02_marshmallow_slab.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_03_marshmallow_step",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small step block chunk, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122820,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_03_marshmallow_step.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_04_marshmallow_ledge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, thin ledge platform chunk, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122830,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_04_marshmallow_ledge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_05_marshmallow_pillar",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, short pillar platform chunk, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122840,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_05_marshmallow_pillar.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_06_marshmallow_bridge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small bridge segment platform chunk, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122850,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_06_marshmallow_bridge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_07_marshmallow_corner",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, corner platform chunk, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122860,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_07_marshmallow_corner.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_08_marshmallow_rounded",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rounded platform chunk, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122870,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_08_marshmallow_rounded.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_09_marshmallow_floating",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, floating platform chunk, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122880,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_09_marshmallow_floating.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_10_marshmallow_cracked",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, slightly cracked platform chunk, made of puffy marshmallow, powdered sugar dust, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122890,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_10_marshmallow_cracked.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_11_toasted_tile",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, square platform tile chunk with beveled edges, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122900,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_11_toasted_tile.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_12_toasted_slab",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rectangular platform slab chunk with beveled edges, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122910,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_12_toasted_slab.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_13_toasted_step",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small step block chunk, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122920,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_13_toasted_step.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_14_toasted_ledge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, thin ledge platform chunk, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122930,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_14_toasted_ledge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_15_toasted_pillar",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, short pillar platform chunk, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122940,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_15_toasted_pillar.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_16_toasted_bridge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small bridge segment platform chunk, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122950,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_16_toasted_bridge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_17_toasted_corner",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, corner platform chunk, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122960,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_17_toasted_corner.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_18_toasted_rounded",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rounded platform chunk, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122970,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_18_toasted_rounded.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_19_toasted_floating",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, floating platform chunk, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122980,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_19_toasted_floating.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_20_toasted_cracked",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, slightly cracked platform chunk, made of lightly toasted marshmallow, caramelized edges, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025122990,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_20_toasted_cracked.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_21_wafer_tile",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, square platform tile chunk with beveled edges, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123000,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_21_wafer_tile.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_22_wafer_slab",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rectangular platform slab chunk with beveled edges, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123010,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_22_wafer_slab.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_23_wafer_step",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small step block chunk, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123020,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_23_wafer_step.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_24_wafer_ledge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, thin ledge platform chunk, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123030,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_24_wafer_ledge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_25_wafer_pillar",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, short pillar platform chunk, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123040,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_25_wafer_pillar.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_26_wafer_bridge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small bridge segment platform chunk, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123050,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_26_wafer_bridge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_27_wafer_corner",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, corner platform chunk, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123060,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_27_wafer_corner.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_28_wafer_rounded",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rounded platform chunk, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123070,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_28_wafer_rounded.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_29_wafer_floating",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, floating platform chunk, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123080,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_29_wafer_floating.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_30_wafer_cracked",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, slightly cracked platform chunk, made of vanilla wafer cookie, wafer grid texture, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123090,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_30_wafer_cracked.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_31_chocolate_tile",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, square platform tile chunk with beveled edges, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123100,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_31_chocolate_tile.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_32_chocolate_slab",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rectangular platform slab chunk with beveled edges, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123110,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_32_chocolate_slab.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_33_chocolate_step",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small step block chunk, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123120,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_33_chocolate_step.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_34_chocolate_ledge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, thin ledge platform chunk, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123130,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_34_chocolate_ledge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_35_chocolate_pillar",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, short pillar platform chunk, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123140,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_35_chocolate_pillar.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_36_chocolate_bridge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small bridge segment platform chunk, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123150,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_36_chocolate_bridge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_37_chocolate_corner",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, corner platform chunk, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123160,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_37_chocolate_corner.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_38_chocolate_rounded",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rounded platform chunk, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123170,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_38_chocolate_rounded.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_39_chocolate_floating",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, floating platform chunk, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123180,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_39_chocolate_floating.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_40_chocolate_cracked",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, slightly cracked platform chunk, made of milk chocolate, chocolate drizzle, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123190,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_40_chocolate_cracked.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_41_peppermint_tile",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, square platform tile chunk with beveled edges, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123200,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_41_peppermint_tile.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_42_peppermint_slab",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rectangular platform slab chunk with beveled edges, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123210,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_42_peppermint_slab.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_43_peppermint_step",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small step block chunk, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123220,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_43_peppermint_step.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_44_peppermint_ledge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, thin ledge platform chunk, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123230,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_44_peppermint_ledge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_45_peppermint_pillar",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, short pillar platform chunk, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123240,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_45_peppermint_pillar.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_46_peppermint_bridge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small bridge segment platform chunk, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123250,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_46_peppermint_bridge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_47_peppermint_corner",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, corner platform chunk, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123260,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_47_peppermint_corner.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_48_peppermint_rounded",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rounded platform chunk, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123270,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_48_peppermint_rounded.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_49_peppermint_floating",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, floating platform chunk, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123280,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_49_peppermint_floating.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_50_peppermint_cracked",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, slightly cracked platform chunk, made of peppermint candy, red white swirl, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123290,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_50_peppermint_cracked.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_51_gumdrop_tile",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, square platform tile chunk with beveled edges, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123300,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_51_gumdrop_tile.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_52_gumdrop_slab",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rectangular platform slab chunk with beveled edges, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123310,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_52_gumdrop_slab.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_53_gumdrop_step",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small step block chunk, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123320,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_53_gumdrop_step.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_54_gumdrop_ledge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, thin ledge platform chunk, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123330,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_54_gumdrop_ledge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_55_gumdrop_pillar",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, short pillar platform chunk, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123340,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_55_gumdrop_pillar.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_56_gumdrop_bridge",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small bridge segment platform chunk, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123350,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_56_gumdrop_bridge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_57_gumdrop_corner",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, corner platform chunk, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123360,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_57_gumdrop_corner.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_58_gumdrop_rounded",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rounded platform chunk, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123370,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_58_gumdrop_rounded.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_59_gumdrop_floating",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, floating platform chunk, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123380,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_59_gumdrop_floating.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "platform_60_gumdrop_cracked",
+      "category": "platforms",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, slightly cracked platform chunk, made of gumdrop candy, sugar crystals, cozy 3D platformer style, clean readable shape, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123390,
+      "outputs": [
+        {
+          "png": "generated/assets/platforms/platform_60_gumdrop_cracked.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_01_sugar_star",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "skipped": true,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_01_sugar_star.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_02_gumdrop",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, gumdrop candy collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123410,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_02_gumdrop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_03_marshmallow_coin",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, marshmallow coin collectible, embossed, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123420,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_03_marshmallow_coin.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_04_sprinkle_orb",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sprinkle orb collectible, translucent, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123430,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_04_sprinkle_orb.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_05_candy_heart",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, candy heart collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123440,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_05_candy_heart.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_06_jelly_cube",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, jelly cube collectible, translucent, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123450,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_06_jelly_cube.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_07_lollipop",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, tiny lollipop collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123460,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_07_lollipop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_08_mint_chip",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, mint chocolate chip collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123470,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_08_mint_chip.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_09_cookie_token",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cookie token collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123480,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_09_cookie_token.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_10_caramel_drop",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, caramel drop collectible, glossy, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123490,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_10_caramel_drop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_11_choco_truffle",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, tiny chocolate truffle collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123500,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_11_choco_truffle.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_12_marshmallow_gem",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, marshmallow gem collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123510,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_12_marshmallow_gem.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_13_cotton_candy_puff",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cotton candy puff collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123520,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_13_cotton_candy_puff.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_14_rainbow_sprinkle",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, single rainbow sprinkle collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123530,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_14_rainbow_sprinkle.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_15_wafer_square",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, wafer square collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123540,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_15_wafer_square.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_16_frosting_swirl",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, frosting swirl collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123550,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_16_frosting_swirl.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_17_cloud_pearl",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cloud pearl collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123560,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_17_cloud_pearl.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_18_sugar_cube",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sugar cube collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123570,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_18_sugar_cube.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_19_candy_corn",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, pastel candy corn collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123580,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_19_candy_corn.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_20_star_cookie",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, star shaped cookie collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123590,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_20_star_cookie.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_21_marshmallow_bow",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, marshmallow bow collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123600,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_21_marshmallow_bow.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_22_sprinkle_cluster",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sprinkle cluster collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123610,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_22_sprinkle_cluster.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_23_tiny_cupcake",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, tiny cupcake collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123620,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_23_tiny_cupcake.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_24_butter_cookie",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, butter cookie collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123630,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_24_butter_cookie.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "collectible_25_gummy_ring",
+      "category": "collectibles",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, gummy ring collectible, single item, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123640,
+      "outputs": [
+        {
+          "png": "generated/assets/collectibles/collectible_25_gummy_ring.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_01_licorice_spikes",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, licorice spike hazard cluster, rounded but dangerous, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123650,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_01_licorice_spikes.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_02_candy_cane_spikes",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, candy cane spike hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123660,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_02_candy_cane_spikes.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_03_hot_cocoa_puddle",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, hot cocoa puddle hazard, glossy, cartoon, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123670,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_03_hot_cocoa_puddle.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_04_sticky_caramel",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sticky caramel hazard puddle, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123680,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_04_sticky_caramel.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_05_sour_slime",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sour slime hazard puddle, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123690,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_05_sour_slime.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_06_choco_drip",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, chocolate drip hazard, hanging blob, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123700,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_06_choco_drip.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_07_peppermint_saw",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, peppermint candy sawblade hazard, rounded, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123710,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_07_peppermint_saw.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_08_jelly_thorns",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, jelly thorn hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123720,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_08_jelly_thorns.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_09_spike_ball",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, spiky gumdrop ball hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123730,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_09_spike_ball.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_10_crystal_spikes",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, candy crystal spike hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123740,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_10_crystal_spikes.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_11_cookie_crumble",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, crumbly cookie crumble hazard pile, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123750,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_11_cookie_crumble.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_12_fizzy_bomb",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, fizzy candy bomb hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123760,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_12_fizzy_bomb.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_13_sprinkle_mine",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sprinkle mine hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123770,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_13_sprinkle_mine.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_14_goo_bubble",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sticky goo bubble hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123780,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_14_goo_bubble.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_15_molten_fudge",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, molten fudge hazard blob, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123790,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_15_molten_fudge.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_16_ice_mint_shard",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sharp mint ice shard hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123800,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_16_ice_mint_shard.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_17_sugar_glass",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sugar glass shard hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123810,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_17_sugar_glass.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_18_rolling_cookie",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, rolling cookie boulder hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123820,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_18_rolling_cookie.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_19_syrup_spill",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, syrup spill hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123830,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_19_syrup_spill.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "hazard_20_licorice_whip",
+      "category": "hazards",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, whipping licorice hazard, single hazard, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123840,
+      "outputs": [
+        {
+          "png": "generated/assets/hazards/hazard_20_licorice_whip.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_01_lollipop_signpost_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, lollipop signpost prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123850,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_01_lollipop_signpost_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_02_marshmallow_bush_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, marshmallow bush prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123860,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_02_marshmallow_bush_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_03_cotton_candy_tree_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cotton candy tree prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123870,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_03_cotton_candy_tree_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_04_wafer_fence_segment_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, wafer fence segment prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123880,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_04_wafer_fence_segment_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_05_candy_cane_pole_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, candy cane pole prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123890,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_05_candy_cane_pole_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_06_gumdrop_rock_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, gumdrop rock prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123900,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_06_gumdrop_rock_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_07_cookie_stump_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cookie stump prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123910,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_07_cookie_stump_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_08_sprinkle_pile_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sprinkle pile prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123920,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_08_sprinkle_pile_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_09_frosting_drip_banner_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, frosting drip banner prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123930,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_09_frosting_drip_banner_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_10_marshmallow_lantern_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, marshmallow lantern prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123940,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_10_marshmallow_lantern_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_11_sugar_crystal_cluster_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sugar crystal cluster prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123950,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_11_sugar_crystal_cluster_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_12_jelly_mushroom_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, jelly mushroom prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123960,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_12_jelly_mushroom_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_13_cupcake_pedestal_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cupcake pedestal prop (NO BASE; floating), single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123970,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_13_cupcake_pedestal_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_14_peppermint_pinwheel_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, peppermint pinwheel prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123980,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_14_peppermint_pinwheel_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_15_chocolate_fountain_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, chocolate fountain prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025123990,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_15_chocolate_fountain_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_16_marshmallow_cloud_puff_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, marshmallow cloud puff prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124000,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_16_marshmallow_cloud_puff_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_17_candy_arch_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, candy arch prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124010,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_17_candy_arch_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_18_cookie_bridge_support_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cookie bridge support prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124020,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_18_cookie_bridge_support_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_19_cocoa_bean_sack_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cocoa bean sack prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124030,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_19_cocoa_bean_sack_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_20_caramel_barrel_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, caramel barrel prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124040,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_20_caramel_barrel_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_21_ice_cream_cone_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, ice cream cone prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124050,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_21_ice_cream_cone_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_22_wafer_ladder_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, wafer ladder prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124060,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_22_wafer_ladder_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_23_marshmallow_balloon_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, marshmallow balloon prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124070,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_23_marshmallow_balloon_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_24_sprinkle_confetti_pile_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sprinkle confetti pile prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124080,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_24_sprinkle_confetti_pile_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_25_candy_mailbox_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, candy mailbox prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124090,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_25_candy_mailbox_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_26_frosted_donut_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, frosted donut prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124100,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_26_frosted_donut_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_27_marshmallow_flag_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, marshmallow flag prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124110,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_27_marshmallow_flag_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_28_candy_sprayer_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, candy sprayer prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124120,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_28_candy_sprayer_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_29_gumdrop_lamp_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, gumdrop lamp prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124130,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_29_gumdrop_lamp_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "prop_30_cookie_signboard_prop",
+      "category": "props",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, cookie signboard prop, single prop, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124140,
+      "outputs": [
+        {
+          "png": "generated/assets/props/prop_30_cookie_signboard_prop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_01_puff_small",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, small marshmallow puff poof VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124150,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_01_puff_small.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_02_puff_big",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, big marshmallow puff poof VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124160,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_02_puff_big.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_03_sparkle_star",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sparkle star burst VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124170,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_03_sparkle_star.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_04_sparkle_trail",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sparkle trail VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124180,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_04_sparkle_trail.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_05_sugar_dust",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, sugar dust burst VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124190,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_05_sugar_dust.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_06_candy_pop",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, candy pop burst VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124200,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_06_candy_pop.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_07_jelly_splash",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, jelly splash VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124210,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_07_jelly_splash.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_08_caramel_splash",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, caramel splash VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124220,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_08_caramel_splash.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_09_mint_shimmer",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, mint shimmer VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124230,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_09_mint_shimmer.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_10_glow_orb",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, glowing orb VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124240,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_10_glow_orb.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_11_ring_ping",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, ring ping VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124250,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_11_ring_ping.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_12_portal_swirl",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, portal swirl VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124260,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_12_portal_swirl.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_13_jump_twinkle",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, jump twinkle VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124270,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_13_jump_twinkle.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_14_land_dust",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, landing dust puff VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124280,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_14_land_dust.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_15_hit_flash",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, hit flash VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124290,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_15_hit_flash.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_16_collect_burst",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, collect burst VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124300,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_16_collect_burst.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_17_checkpoint_ping",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, checkpoint ping VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124310,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_17_checkpoint_ping.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_18_damage_smoke",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, damage smoke VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124320,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_18_damage_smoke.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_19_respawn_fade",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, respawn fade cloud VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124330,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_19_respawn_fade.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "vfx_20_wind_wisp",
+      "category": "vfx",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, wind wisp VFX, VFX sprite, simple, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124340,
+      "outputs": [
+        {
+          "png": "generated/assets/vfx/vfx_20_wind_wisp.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_01_play",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, play button icon, triangle, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124350,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_01_play.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_02_pause",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, pause icon, two rounded bars, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124360,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_02_pause.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_03_resume",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, resume icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124370,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_03_resume.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_04_restart",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, restart icon, circular arrow, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124380,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_04_restart.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_05_settings",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, settings icon, gear, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124390,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_05_settings.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_06_sound_on",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, sound on icon, speaker, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124400,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_06_sound_on.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_07_sound_off",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, sound off icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124410,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_07_sound_off.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_08_music",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, music note icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124420,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_08_music.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_09_heart",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, health heart icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124430,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_09_heart.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_10_star",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, collectible star icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124440,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_10_star.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_11_coin",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, coin icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124450,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_11_coin.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_12_checkpoint",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, checkpoint flag icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124460,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_12_checkpoint.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_13_portal",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, portal icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124470,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_13_portal.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_14_jump",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, jump icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124480,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_14_jump.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_15_move",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, move arrows icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124490,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_15_move.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_16_warning",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, warning triangle icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124500,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_16_warning.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_17_skull",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, hazard skull icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124510,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_17_skull.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_18_controller",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, game controller icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124520,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_18_controller.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_19_keyboard",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, keyboard icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124530,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_19_keyboard.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "ui_20_trophy",
+      "category": "ui",
+      "model": "schnell",
+      "endpointId": "fal-ai/flux/schnell",
+      "prompt": "game UI icon, soft pastel colors, rounded shapes, clean silhouette, simple, high contrast, centered, isolated, plain empty background, transparent background (alpha), no text, no logo, no watermark, no border, trophy icon, flat icon, no gradients background, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124540,
+      "outputs": [
+        {
+          "png": "generated/assets/ui/ui_20_trophy.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_01_portal_ring",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, magical candy portal ring, swirly frosting, sparkles, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124550,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_01_portal_ring.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_02_portal_gate",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, portal gate frame made of marshmallow and candy cane, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124560,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_02_portal_gate.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_03_goal_star_gate",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, goal gate with star emblem made of sugar, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124570,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_03_goal_star_gate.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_04_checkpoint_pole",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, checkpoint pole with marshmallow flag, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124580,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_04_checkpoint_pole.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_05_checkpoint_beacon",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, checkpoint beacon, glowing sugar crystal, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124590,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_05_checkpoint_beacon.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_06_finish_banner",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, finish banner made of frosting ribbon, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124600,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_06_finish_banner.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_07_level_key",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, level key collectible, candy key, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124610,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_07_level_key.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_08_treasure_chest",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, tiny treasure chest made of wafer and chocolate, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124620,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_08_treasure_chest.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_09_portal_emitter",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, portal emitter device, candy tech, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124630,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_09_portal_emitter.png",
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "id": "goal_10_goal_trophy",
+      "category": "portals",
+      "model": "kontext",
+      "endpointId": "fal-ai/flux-pro/kontext/text-to-image",
+      "prompt": "fantasy marshmallow cloud platformer game asset, soft pastel colors, rounded shapes, clean silhouette, no outlines, whimsical, mobile-friendly game art, centered, isolated subject, plain empty background, transparent background (alpha), soft studio lighting, no text, no logos, no watermark, no border, goal trophy made of marshmallow and gold sugar, hero prop, high quality, clean silhouette, no environment background, no scene, no ground plane, no floor, no horizon line, no shadow disc, no drop shadow, no contact shadow, no UI frame, no text",
+      "seed": 2025124640,
+      "outputs": [
+        {
+          "png": "generated/assets/portals/goal_10_goal_trophy.png",
+          "variant": 1
+        }
+      ]
+    }
+  ]
+}

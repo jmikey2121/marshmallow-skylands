@@ -1,4 +1,17 @@
-export type CharacterId = "unicorn" | "reindeer" | "golden";
+export type CharacterId =
+  | "unicorn"
+  | "reindeer"
+  | "golden"
+  | "char_01_unicorn_marshmallow"
+  | "char_02_reindeer_cloud"
+  | "char_03_golden_marshmallow"
+  | "char_04_jelly_blob"
+  | "char_05_cotton_candy_dragon"
+  | "char_06_sprinkle_bunny"
+  | "char_07_star_sprite"
+  | "char_08_gumdrop_golem"
+  | "char_09_muffin_owl"
+  | "char_10_peppermint_fox";
 
 export type GraphicsMode = "low" | "med" | "high";
 

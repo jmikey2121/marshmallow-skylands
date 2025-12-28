@@ -1,9 +1,20 @@
 # syntax=docker/dockerfile:1
 
 # --- Build stage ---
-FROM node:20-alpine AS builder
+# Use Debian slim rather than Alpine to avoid musl-related native module/prebuild issues
+# and reduce the chance of npm install stalls.
+FROM node:22-bookworm-slim AS builder
 
 WORKDIR /app
+
+# Make npm CI more deterministic/quiet in CI-style builds.
+ENV npm_config_loglevel=warn \
+	npm_config_audit=false \
+	npm_config_fund=false \
+	npm_config_progress=false \
+	npm_config_fetch_retries=5 \
+	npm_config_fetch_retry_maxtimeout=120000 \
+	npm_config_fetch_retry_mintimeout=20000
 
 # Install deps first (better layer caching)
 COPY package.json package-lock.json* ./
@@ -18,7 +29,7 @@ RUN npm run build
 
 
 # --- Runtime stage ---
-FROM node:20-alpine AS runner
+FROM node:22-bookworm-slim AS runner
 
 WORKDIR /app
 ENV NODE_ENV=production

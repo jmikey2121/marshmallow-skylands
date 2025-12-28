@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2025-12-28T17:59:49.878Z",
+  "imgEndpoint": "fal-ai/flux/schnell",
+  "meshEndpoint": "fal-ai/triposr",
+  "variants": 2,
+  "selectedVariant": 2,
+  "items": [
+    {
+      "id": "checkpoint_flag",
+      "glb": "generated/models/goals/checkpoint_flag.glb",
+      "conceptPng": "generated/models/goals/concepts/checkpoint_flag_v2.png"
+    },
+    {
+      "id": "finish_platform",
+      "glb": "generated/models/goals/finish_platform.glb",
+      "conceptPng": "generated/models/goals/concepts/finish_platform_v2.png"
+    }
+  ]
+}

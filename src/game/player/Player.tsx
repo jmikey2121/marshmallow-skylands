@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { CapsuleCollider, RigidBody, type RapierRigidBody, useRapier } from "@react-three/rapier";
 import { DoubleSide, PerspectiveCamera, Vector3, type Group } from "three";
@@ -11,14 +11,13 @@ import { createControllerState, getTuning, stepController } from "@/game/player/
 import { useGameStore } from "@/game/state/store";
 import { clamp, vec3FromArray } from "@/game/utils/math";
 import { computeDesiredCamera, smoothVector } from "@/game/player/cameraRig";
-import { GoldenAvatar, ReindeerAvatar, UnicornAvatar } from "@/game/player/avatars";
+import { GeneratedCharacterAvatar } from "@/game/player/GeneratedCharacterAvatar";
 
 export function Player() {
   const rb = useRef<RapierRigidBody | null>(null);
   const { gl } = useThree();
 
   const selectedCharacter = useGameStore((s) => s.selectedCharacter);
-  const lastNonGoldenCharacter = useGameStore((s) => s.lastNonGoldenCharacter);
   const status = useGameStore((s) => s.status);
   const spawn = useGameStore((s) => s.spawn);
   const checkpointPos = useGameStore((s) => s.checkpointPos);
@@ -41,17 +40,6 @@ export function Player() {
   const { rapier, world } = useRapier();
 
   const controllerState = useMemo(() => createControllerState(), []);
-
-  const [goldVisualReady, setGoldVisualReady] = useState(false);
-  useEffect(() => {
-    if (selectedCharacter !== "golden") {
-      setGoldVisualReady(false);
-      return;
-    }
-    setGoldVisualReady(false);
-    const t = window.setTimeout(() => setGoldVisualReady(true), 1000);
-    return () => window.clearTimeout(t);
-  }, [selectedCharacter]);
 
   const cameraPos = useRef(new Vector3(0, 6, 10));
   const cameraLook = useRef(new Vector3(0, 2, 0));
@@ -135,15 +123,17 @@ export function Player() {
 
     // Tuning constants (can be moved to a store/settings later).
     const CAL_MS = 600;
-    // Larger tau = slower tilt response.
-    const FILTER_TAU_SEC = 0.22;
-    // Larger deadzone + larger max tilt + higher expo = small tilts are very slow,
-    // and you need a deliberate tilt to reach fast movement.
-    const DEADZONE_DEG = 5.0;
-    const MAX_TILT_DEG = 35.0;
-    const EXPO = 2.8;
-    // Lower cap = harder to hit full input quickly.
-    const AXIS_CAP = 0.4;
+    // Larger tau = slower / smoother tilt response.
+    // Keep this fairly responsive; we add additional smoothing/decay rules below.
+    const FILTER_TAU_SEC = 0.28;
+    // Make tilt feel natural and proportional:
+    // - small tilts give small movement (gentle)
+    // - larger tilts ramp up to strong movement
+    const DEADZONE_DEG = 1.8;
+    const MAX_TILT_DEG = 38.0;
+    const EXPO = 1.55;
+    // Overall gyro strength (lower = slower movement).
+    const AXIS_CAP = 0.78;
 
     const beginCalibration = (nowMs: number) => {
       gyroNeedsCalibration.current = false;
@@ -215,9 +205,22 @@ export function Player() {
       const axisXRaw = axisFromTiltDeg(rollOff) * AXIS_CAP;
       const axisZRaw = axisFromTiltDeg(pitchOff) * AXIS_CAP;
 
-      const t = dtSec > 0 ? 1 - Math.exp(-dtSec / Math.max(0.001, FILTER_TAU_SEC)) : 1;
-      gyroFilteredX.current += (axisXRaw - gyroFilteredX.current) * t;
-      gyroFilteredZ.current += (axisZRaw - gyroFilteredZ.current) * t;
+      // Filtering rules to avoid the "edge lock" feel:
+      // - Respond faster when reversing direction.
+      // - Decay quickly to neutral when raw input is neutral.
+      // This prevents small residual filtered tilt from requiring a large counter-tilt.
+      const updateAxis = (raw: number, filtered: number) => {
+        if (dtSec <= 0) return raw;
+
+        const isNeutral = Math.abs(raw) < 1e-4;
+        const isReversing = !isNeutral && Math.sign(raw) !== Math.sign(filtered) && Math.abs(filtered) > 0.02;
+        const tau = isNeutral ? 0.10 : isReversing ? 0.12 : FILTER_TAU_SEC;
+        const t = 1 - Math.exp(-dtSec / Math.max(0.001, tau));
+        return filtered + (raw - filtered) * t;
+      };
+
+      gyroFilteredX.current = updateAxis(axisXRaw, gyroFilteredX.current);
+      gyroFilteredZ.current = updateAxis(axisZRaw, gyroFilteredZ.current);
 
       gyroMoveX.current = gyroFilteredX.current;
       // Our input convention uses moveZ where negative means forward.
@@ -471,6 +474,7 @@ export function Player() {
   const lastSeenPadToken = useRef(0);
 
   const prevGrounded = useRef(false);
+  const groundedGraceUntilMs = useRef(0);
   const shakeUntilMs = useRef(0);
 
   useEffect(() => {
@@ -596,7 +600,16 @@ export function Player() {
     const ray = new rapier.Ray(rayOrigin, rayDir);
     const maxToi = FOOT_DISTANCE + GROUND_PROBE;
     const hit = world.castRay(ray, maxToi, true, undefined, undefined, undefined, body);
-    const grounded = !!hit && hit.timeOfImpact <= FOOT_DISTANCE + GROUNDED_EPS;
+    const rawGrounded = !!hit && hit.timeOfImpact <= FOOT_DISTANCE + GROUNDED_EPS;
+
+    // Grounded hysteresis: tiny grace window to prevent edge flicker.
+    // This keeps movement/jump feeling consistent when stepping off platform edges.
+    if (rawGrounded) {
+      groundedGraceUntilMs.current = now + 90;
+    }
+    const grounded =
+      rawGrounded ||
+      (now <= groundedGraceUntilMs.current && v.y <= 1.2);
 
     // Touch devices: allow gyro tilt movement both grounded and airborne.
     // We blend keyboard + gyro so external keyboards still work on iPad, etc.
@@ -857,94 +870,22 @@ export function Player() {
     >
       <CapsuleCollider args={[0.55, 0.35]} friction={0.8} restitution={0} />
       <group ref={avatarGroup}>
-        {selectedCharacter === "unicorn" ? (
-          <UnicornAvatar velRef={avatarVel}>
-            <group ref={wingsRoot} visible={false} position={[0, 0.22, 0]}>
-              <group ref={wingsLeft} position={[0.28, 0.12, 0]}>
-                <mesh castShadow position={[0.22, 0.02, -0.02]} rotation={[0, Math.PI / 2, 0]}>
-                  <planeGeometry args={[0.42, 0.26]} />
-                  <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                </mesh>
-              </group>
-              <group ref={wingsRight} position={[-0.28, 0.12, 0]}>
-                <mesh castShadow position={[-0.22, 0.02, -0.02]} rotation={[0, -Math.PI / 2, 0]}>
-                  <planeGeometry args={[0.42, 0.26]} />
-                  <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                </mesh>
-              </group>
+        <GeneratedCharacterAvatar characterId={selectedCharacter} velRef={avatarVel}>
+          <group ref={wingsRoot} visible={false} position={[0, 0.22, 0]}>
+            <group ref={wingsLeft} position={[0.28, 0.12, 0]}>
+              <mesh castShadow position={[0.22, 0.02, -0.02]} rotation={[0, Math.PI / 2, 0]}>
+                <planeGeometry args={[0.42, 0.26]} />
+                <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
+              </mesh>
             </group>
-          </UnicornAvatar>
-        ) : selectedCharacter === "golden" ? (
-          goldVisualReady ? (
-            <GoldenAvatar velRef={avatarVel}>
-              <group ref={wingsRoot} visible={false} position={[0, 0.22, 0]}>
-                <group ref={wingsLeft} position={[0.28, 0.12, 0]}>
-                  <mesh castShadow position={[0.22, 0.02, -0.02]} rotation={[0, Math.PI / 2, 0]}>
-                    <planeGeometry args={[0.42, 0.26]} />
-                    <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                  </mesh>
-                </group>
-                <group ref={wingsRight} position={[-0.28, 0.12, 0]}>
-                  <mesh castShadow position={[-0.22, 0.02, -0.02]} rotation={[0, -Math.PI / 2, 0]}>
-                    <planeGeometry args={[0.42, 0.26]} />
-                    <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                  </mesh>
-                </group>
-              </group>
-            </GoldenAvatar>
-          ) : lastNonGoldenCharacter === "reindeer" ? (
-            <ReindeerAvatar velRef={avatarVel}>
-              <group ref={wingsRoot} visible={false} position={[0, 0.22, 0]}>
-                <group ref={wingsLeft} position={[0.28, 0.12, 0]}>
-                  <mesh castShadow position={[0.22, 0.02, -0.02]} rotation={[0, Math.PI / 2, 0]}>
-                    <planeGeometry args={[0.42, 0.26]} />
-                    <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                  </mesh>
-                </group>
-                <group ref={wingsRight} position={[-0.28, 0.12, 0]}>
-                  <mesh castShadow position={[-0.22, 0.02, -0.02]} rotation={[0, -Math.PI / 2, 0]}>
-                    <planeGeometry args={[0.42, 0.26]} />
-                    <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                  </mesh>
-                </group>
-              </group>
-            </ReindeerAvatar>
-          ) : (
-            <UnicornAvatar velRef={avatarVel}>
-              <group ref={wingsRoot} visible={false} position={[0, 0.22, 0]}>
-                <group ref={wingsLeft} position={[0.28, 0.12, 0]}>
-                  <mesh castShadow position={[0.22, 0.02, -0.02]} rotation={[0, Math.PI / 2, 0]}>
-                    <planeGeometry args={[0.42, 0.26]} />
-                    <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                  </mesh>
-                </group>
-                <group ref={wingsRight} position={[-0.28, 0.12, 0]}>
-                  <mesh castShadow position={[-0.22, 0.02, -0.02]} rotation={[0, -Math.PI / 2, 0]}>
-                    <planeGeometry args={[0.42, 0.26]} />
-                    <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                  </mesh>
-                </group>
-              </group>
-            </UnicornAvatar>
-          )
-        ) : (
-          <ReindeerAvatar velRef={avatarVel}>
-            <group ref={wingsRoot} visible={false} position={[0, 0.22, 0]}>
-              <group ref={wingsLeft} position={[0.28, 0.12, 0]}>
-                <mesh castShadow position={[0.22, 0.02, -0.02]} rotation={[0, Math.PI / 2, 0]}>
-                  <planeGeometry args={[0.42, 0.26]} />
-                  <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                </mesh>
-              </group>
-              <group ref={wingsRight} position={[-0.28, 0.12, 0]}>
-                <mesh castShadow position={[-0.22, 0.02, -0.02]} rotation={[0, -Math.PI / 2, 0]}>
-                  <planeGeometry args={[0.42, 0.26]} />
-                  <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
-                </mesh>
-              </group>
+            <group ref={wingsRight} position={[-0.28, 0.12, 0]}>
+              <mesh castShadow position={[-0.22, 0.02, -0.02]} rotation={[0, -Math.PI / 2, 0]}>
+                <planeGeometry args={[0.42, 0.26]} />
+                <meshStandardMaterial color="#ffffff" roughness={0.7} metalness={0.02} side={DoubleSide} />
+              </mesh>
             </group>
-          </ReindeerAvatar>
-        )}
+          </group>
+        </GeneratedCharacterAvatar>
       </group>
     </RigidBody>
   );

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { useGameStore } from "@/game/state/store";
 import { useFpsText } from "@/game/utils/perf";
+import { getHudStarIconUrl } from "@/game/assets/gameAssets";
 
 function formatTime(sec: number) {
   const m = Math.floor(sec / 60);
@@ -91,6 +92,7 @@ export function HUD() {
   const fpsText = useFpsText(showFps);
   const goalText = required > 0 ? `${collected}/${required}` : "Portal";
   const parText = timeParSec ? formatTime(timeParSec) : null;
+  const starIconUrl = getHudStarIconUrl();
 
   return (
     <div className="pointer-events-none absolute inset-0">
@@ -104,7 +106,7 @@ export function HUD() {
             {required > 0 ? (
               <span key={collectPopId} className="inline-flex items-center gap-1">
                 <img
-                  src="/generated/sugar_star.png"
+                  src={starIconUrl}
                   alt="Star"
                   className="h-3 w-3 sm:h-4 sm:w-4"
                 />
@@ -123,7 +125,7 @@ export function HUD() {
               <span>Bonus:</span>
               <span className="inline-flex items-center gap-1">
                 <img
-                  src="/generated/sugar_star.png"
+                  src={starIconUrl}
                   alt="Bonus star"
                   className="h-3 w-3 opacity-80 sm:h-4 sm:w-4"
                 />

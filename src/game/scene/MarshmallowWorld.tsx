@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { CuboidCollider, RigidBody, type RapierRigidBody } from "@react-three/rapier";
 import { useFrame, useLoader } from "@react-three/fiber";
@@ -14,6 +14,7 @@ import { Checkpoint } from "@/game/entities/Checkpoint";
 import { Hazard } from "@/game/entities/Hazard";
 import { useGameStore } from "@/game/state/store";
 import { audio } from "@/game/audio/audio";
+import { getPlatformDecalUrl } from "@/game/assets/gameAssets";
 
 function materialFor(kind: "marshmallow" | "gelatin" | "candy") {
   if (kind === "gelatin") {
@@ -25,17 +26,77 @@ function materialFor(kind: "marshmallow" | "gelatin" | "candy") {
   return <meshStandardMaterial color="#ffffff" roughness={0.72} metalness={0.02} />;
 }
 
-function useTilingTexture(url: string, repeat = 3) {
-  const tex = useLoader(TextureLoader, url);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(repeat, repeat);
-  tex.anisotropy = 8;
-  tex.colorSpace = THREE.SRGBColorSpace;
+function useStickerTexture(url: string) {
+  const [tex, setTex] = useState<THREE.Texture | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let prev: THREE.Texture | null = null;
+
+    const run = async () => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Failed to load sticker: ${res.status}`);
+        const blob = await res.blob();
+        const bmp = await createImageBitmap(blob);
+
+        const size = 512;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("No 2D context");
+
+        // Mostly-white sticker look.
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+
+        const pad = Math.floor(size * 0.12);
+        const avail = size - pad * 2;
+        const scale = Math.min(avail / bmp.width, avail / bmp.height);
+        const drawW = Math.max(1, Math.floor(bmp.width * scale));
+        const drawH = Math.max(1, Math.floor(bmp.height * scale));
+        const dx = Math.floor((size - drawW) / 2);
+        const dy = Math.floor((size - drawH) / 2);
+
+        ctx.save();
+        ctx.filter = "contrast(170%) saturate(140%)";
+        ctx.globalAlpha = 0.98;
+        ctx.drawImage(bmp, dx, dy, drawW, drawH);
+        ctx.restore();
+
+        const out = new THREE.CanvasTexture(canvas);
+        out.colorSpace = THREE.SRGBColorSpace;
+        out.anisotropy = 8;
+        out.needsUpdate = true;
+
+        if (cancelled) {
+          out.dispose();
+          return;
+        }
+
+        prev = out;
+        setTex(out);
+      } catch {
+        if (cancelled) return;
+        setTex(null);
+      }
+    };
+
+    void run();
+    return () => {
+      cancelled = true;
+      if (prev) prev.dispose();
+    };
+  }, [url]);
+
   return tex;
 }
 
 function Island({ island }: { island: LevelDef["islands"][number] }) {
-  const marshmallowTex = useTilingTexture("/generated/marshmallow_tile.png", 3);
+  const decalUrl = getPlatformDecalUrl(island.id);
+  const stickerTex = useStickerTexture(decalUrl);
+
   const axis = island.moving?.axis;
   const base = useMemo(
     () => new Vector3(island.position[0], island.position[1], island.position[2]),
@@ -119,11 +180,18 @@ function Island({ island }: { island: LevelDef["islands"][number] }) {
 
       <mesh receiveShadow castShadow scale={island.scale}>
         <sphereGeometry args={[0.5, 22, 22]} />
-        {island.kind === "marshmallow" ? (
-          <meshStandardMaterial map={marshmallowTex} roughness={0.85} metalness={0.02} />
-        ) : (
-          materialFor(island.kind)
-        )}
+        <meshStandardMaterial
+          // Plain white platforms.
+          color="#ffffff"
+          emissive="#ffffff"
+          emissiveIntensity={0.06}
+          // Apply the sticker image directly to the platform so it warps/wraps naturally.
+          map={stickerTex ?? undefined}
+          emissiveMap={stickerTex ?? undefined}
+          roughness={0.86}
+          metalness={0.0}
+          toneMapped={false}
+        />
       </mesh>
 
       {island.effect?.kind === "highJump" ? (

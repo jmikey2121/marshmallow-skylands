@@ -302,14 +302,7 @@ const BASE_LEVELS: LevelDef[] = [
       { id: "sp1", position: [14, -0.6, 3.2], kind: "sprinkle" },
       { id: "b1", position: [24.4, 7.6, 2.2], countsTowardGoal: false },
     ],
-    hazards: [
-      {
-        id: "h1",
-        kind: "hotCocoa",
-        position: [12, 2.4, -4],
-        size: [8, 2, 8],
-      },
-    ],
+    hazards: [],
     checkpoint: { position: [18, 7.0, -2] },
     portal: { position: [30, 9.0, 0] },
     goal: { type: "collect", count: 3, timeParSec: 35 },

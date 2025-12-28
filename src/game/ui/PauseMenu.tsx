@@ -1,6 +1,7 @@
 "use client";
 
 import { useGameStore } from "@/game/state/store";
+import { getUiIconUrl } from "@/game/assets/gameAssets";
 
 export function PauseMenu() {
   const status = useGameStore((s) => s.status);
@@ -27,8 +28,14 @@ export function PauseMenu() {
           <button
             type="button"
             onClick={resume}
-            className="h-11 flex-1 rounded-full bg-foreground px-5 text-background"
+            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background"
           >
+            <img
+              src={getUiIconUrl("resume")}
+              alt=""
+              className="h-5 w-5 object-contain"
+              draggable={false}
+            />
             Resume
           </button>
           <button
@@ -37,8 +44,14 @@ export function PauseMenu() {
               resume();
               queueRespawn();
             }}
-            className="h-11 flex-1 rounded-full border border-foreground/15 px-5"
+            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-foreground/15 px-5"
           >
+            <img
+              src={getUiIconUrl("checkpoint")}
+              alt=""
+              className="h-5 w-5 object-contain"
+              draggable={false}
+            />
             Checkpoint
           </button>
         </div>
@@ -46,8 +59,14 @@ export function PauseMenu() {
         <button
           type="button"
           onClick={restartLevel}
-          className="mt-2 h-11 w-full rounded-full border border-foreground/15 px-5"
+          className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-full border border-foreground/15 px-5"
         >
+          <img
+            src={getUiIconUrl("restart")}
+            alt=""
+            className="h-5 w-5 object-contain"
+            draggable={false}
+          />
           Restart Level
         </button>
 

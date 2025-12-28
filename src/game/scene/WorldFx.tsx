@@ -6,6 +6,8 @@ import { useFrame } from "@react-three/fiber";
 import { Color, type Mesh, type MeshBasicMaterial, Vector3 } from "three";
 
 import { useGameStore } from "@/game/state/store";
+import { getVfxUrl } from "@/game/assets/gameAssets";
+import { GENERATED_ALIGNMENT_BY_URL } from "@/game/assets/generatedAssetAlignment";
 
 type FxKind = "jump" | "land" | "collect" | "sprinkle";
 
@@ -21,7 +23,17 @@ export function WorldFx() {
   const fxToken = useGameStore((s) => s.fxToken);
   const lastFx = useGameStore((s) => s.lastFx);
 
-  const puffTex = useTexture("/generated/puff.png");
+  const vfxUrls = useMemo(
+    () => ({
+      jump: getVfxUrl("jump", "static"),
+      land: getVfxUrl("land", "static"),
+      collect: getVfxUrl("collect", "static"),
+      sprinkle: getVfxUrl("sprinkle", "static"),
+    }),
+    []
+  );
+
+  const textures = useTexture(vfxUrls as any) as any;
 
   const [fx, setFx] = useState<FxInstance[]>([]);
   const nextId = useMemo(() => ({ v: 1 }), []);
@@ -124,7 +136,8 @@ export function WorldFx() {
         <FxSprite
           key={f.id}
           fx={f}
-          puffTex={puffTex}
+          url={vfxUrls[f.kind] ?? vfxUrls.collect}
+          tex={textures[f.kind] ?? textures.collect}
           tintJump={tintJump}
           tintLand={tintLand}
           tintCollect={tintCollect}
@@ -137,14 +150,16 @@ export function WorldFx() {
 
 function FxSprite({
   fx,
-  puffTex,
+  url,
+  tex,
   tintJump,
   tintLand,
   tintCollect,
   tintSprinkle,
 }: {
   fx: FxInstance;
-  puffTex: any;
+  url: string;
+  tex: any;
   tintJump: Color;
   tintLand: Color;
   tintCollect: Color;
@@ -186,14 +201,26 @@ function FxSprite({
           ? tintLand
           : tintJump;
 
+  // Land dust sprites often have a very low-alpha background haze that reads as a square.
+  // Use a higher cutoff just for land.
+  const alphaTest = fx.kind === "land" ? 0.085 : 0.02;
+
   return (
     <Billboard position={billboardPos}>
-      <mesh ref={meshRef} position={[0, 0.12, 0]}>
+      <mesh
+        ref={meshRef}
+        position={[
+          (GENERATED_ALIGNMENT_BY_URL[url]?.center?.x ?? 0) * 1,
+          0.12 + (GENERATED_ALIGNMENT_BY_URL[url]?.center?.y ?? 0) * 1,
+          0,
+        ]}
+      >
         <planeGeometry args={[1, 1]} />
         <meshBasicMaterial
           ref={matRef}
-          map={puffTex}
+          map={tex}
           transparent
+          alphaTest={alphaTest}
           depthWrite={false}
           opacity={1}
           color={tint}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 
 import { useGameStore } from "@/game/state/store";
+import { GENERATED_CHARACTERS } from "@/game/assets/characters";
 
 export default function Home() {
   const selectedCharacter = useGameStore((s) => s.selectedCharacter);
@@ -33,50 +34,42 @@ export default function Home() {
           <h2 className="text-sm font-medium text-foreground/70">
             Character
           </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <button
-              type="button"
-              onClick={() => setSelectedCharacter("unicorn")}
-              className={`rounded-xl border p-4 text-left transition-colors ${
-                selectedCharacter === "unicorn"
-                  ? "border-foreground"
-                  : "border-foreground/20 hover:bg-foreground/5"
-              }`}
-            >
-              <div className="font-medium">Unicorn</div>
-              <div className="text-sm text-foreground/70">
-                Slightly higher jump
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedCharacter("reindeer")}
-              className={`rounded-xl border p-4 text-left transition-colors ${
-                selectedCharacter === "reindeer"
-                  ? "border-foreground"
-                  : "border-foreground/20 hover:bg-foreground/5"
-              }`}
-            >
-              <div className="font-medium">Reindeer</div>
-              <div className="text-sm text-foreground/70">
-                Slightly faster run
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSelectedCharacter("golden")}
-              className={`rounded-xl border p-4 text-left transition-colors ${
-                selectedCharacter === "golden"
-                  ? "border-foreground"
-                  : "border-foreground/20 hover:bg-foreground/5"
-              }`}
-            >
-              <div className="font-medium">Golden</div>
-              <div className="text-sm text-foreground/70">
-                Best of both
-              </div>
-            </button>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3">
+            {GENERATED_CHARACTERS.map((c) => {
+              const active = selectedCharacter === c.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCharacter(c.id)}
+                  className={
+                    "group overflow-hidden rounded-2xl border bg-background p-2 text-left transition-colors " +
+                    (active
+                      ? "border-foreground bg-foreground/5"
+                      : "border-foreground/20 hover:bg-foreground/5")
+                  }
+                  title={c.label}
+                >
+                  <div className="aspect-square w-full overflow-hidden rounded-xl border border-foreground/15 bg-foreground/5">
+                    <img
+                      src={c.previewUrl}
+                      alt={c.label}
+                      className="h-full w-full object-contain"
+                      draggable={false}
+                    />
+                  </div>
+                  <div
+                    className={
+                      "mt-2 min-h-[2.1rem] font-mono text-[10px] leading-tight tracking-[0.14em] sm:min-h-[2.25rem] sm:text-[11px] sm:tracking-[0.18em] " +
+                      (active ? "text-foreground" : "text-foreground/80")
+                    }
+                  >
+                    {c.label}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 

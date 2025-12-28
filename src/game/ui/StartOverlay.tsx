@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import { useGameStore } from "@/game/state/store";
 import { LEVELS } from "@/game/level/levels";
+import { getUiIconUrl } from "@/game/assets/gameAssets";
+import { GENERATED_CHARACTERS } from "@/game/assets/characters";
 
 const STORAGE_KEY = "marshmallow-skylands.skipStartOverlay";
 
@@ -47,7 +49,7 @@ export function StartOverlay() {
 
   return (
     <div className="pointer-events-auto absolute inset-0 z-50 flex items-center justify-center bg-background/70 backdrop-blur">
-      <div className="retro-crt relative w-[min(92vw,44rem)] overflow-hidden rounded-2xl border border-foreground/20 bg-background px-6 py-6">
+      <div className="retro-crt relative w-[min(92vw,44rem)] max-h-[92vh] overflow-y-auto rounded-2xl border border-foreground/20 bg-background px-4 py-5 sm:px-6 sm:py-6">
         <div className="retro-flicker">
           <div className="flex items-start justify-between gap-6">
             <div>
@@ -88,11 +90,8 @@ export function StartOverlay() {
               <div className="sm:col-span-2">
                 <div className="font-mono text-xs tracking-[0.35em] text-foreground/70">PLAYER SELECT</div>
 
-                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {([
-                    { id: "unicorn" as const, label: "UNICORN" },
-                    { id: "reindeer" as const, label: "REINDEER" },
-                  ] as const).map((c) => {
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3">
+                  {GENERATED_CHARACTERS.map((c) => {
                     const active = selectedCharacter === c.id;
                     return (
                       <button
@@ -104,37 +103,26 @@ export function StartOverlay() {
                           setBangAt(Date.now());
                         }}
                         className={
-                          "group relative overflow-hidden rounded-2xl border p-4 text-left transition-colors " +
-                          (active
-                            ? "border-foreground bg-foreground text-background"
-                            : "border-foreground/20 bg-background hover:bg-foreground/5")
+                          "group overflow-hidden rounded-2xl border bg-background p-2 text-left transition-colors " +
+                          (active ? "border-foreground bg-foreground/5" : "border-foreground/20 hover:bg-foreground/5")
                         }
+                        title={c.label}
                       >
-                        <div className="flex items-center justify-between gap-4">
-                          <div>
-                            <div className={"font-mono text-lg tracking-wide " + (active ? "" : "text-foreground")}>{c.label}</div>
-                            <div className={"mt-1 font-mono text-xs tracking-[0.2em] " + (active ? "text-background/70" : "text-foreground/70")}>
-                              {active ? "SWITCH: ON" : "SWITCH: OFF"}
-                            </div>
-                          </div>
-
-                          <div
-                            className={
-                              "relative h-10 w-16 rounded-full border transition-colors " +
-                              (active
-                                ? "border-background/40 bg-background/15"
-                                : "border-foreground/20 bg-foreground/5")
-                            }
-                          >
-                            <div
-                              className={
-                                "absolute top-1/2 h-7 w-7 -translate-y-1/2 rounded-full border transition-all " +
-                                (active
-                                  ? "left-[calc(100%-1.75rem-0.25rem)] border-background/50 bg-background"
-                                  : "left-1 border-foreground/20 bg-background")
-                              }
-                            />
-                          </div>
+                        <div className="aspect-square w-full overflow-hidden rounded-xl border border-foreground/15 bg-foreground/5">
+                          <img
+                            src={c.previewUrl}
+                            alt={c.label}
+                            className="h-full w-full object-contain"
+                            draggable={false}
+                          />
+                        </div>
+                        <div
+                          className={
+                            "mt-2 min-h-[2.1rem] font-mono text-[10px] leading-tight tracking-[0.14em] sm:min-h-[2.25rem] sm:text-[11px] sm:tracking-[0.18em] " +
+                            (active ? "text-foreground" : "text-foreground/80")
+                          }
+                        >
+                          {c.label}
                         </div>
                       </button>
                     );
@@ -170,7 +158,7 @@ export function StartOverlay() {
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
-                className="retro-press mt-1 h-12 w-full rounded-2xl bg-foreground font-mono text-sm tracking-[0.25em] text-background"
+                className="retro-press mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-foreground font-mono text-sm tracking-[0.25em] text-background"
                 onClick={() => {
                   if (typeof window !== "undefined") {
                     window.dispatchEvent(new Event("ml-request-motion-permission"));
@@ -182,6 +170,12 @@ export function StartOverlay() {
                   resume();
                 }}
               >
+                <img
+                  src={getUiIconUrl("play")}
+                  alt=""
+                  className="h-5 w-5 object-contain"
+                  draggable={false}
+                />
                 PRESS START
               </button>
 
